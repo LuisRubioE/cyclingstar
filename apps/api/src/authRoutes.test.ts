@@ -181,8 +181,8 @@ describe('/api/auth/*: la lista blanca', () => {
   const permitidas = new Set<string>(AUTH_ALLOWED_PATHS.map((r) => `${r.method} ${r.path}`))
   const conX = (p: string) => p.replace(/:[^/]+/g, 'x')
 
-  it('son once', () => {
-    expect(AUTH_ALLOWED_PATHS).toHaveLength(11)
+  it('son nueve (once hasta el PR 19)', () => {
+    expect(AUTH_ALLOWED_PATHS).toHaveLength(9)
   })
 
   it('todo punto de auth.api fuera de la lista da 404 por HTTP, por GET y por POST', async () => {
@@ -197,7 +197,7 @@ describe('/api/auth/*: la lista blanca', () => {
     }
   })
 
-  it('las once llegan a better-auth: 200 o el error esperado, nunca 404', async () => {
+  it('las nueve llegan a better-auth: 200 o el error esperado, nunca 404', async () => {
     for (const { method, path } of AUTH_ALLOWED_PATHS) {
       const res = await pedir(method, conX(path))
       expect(res.statusCode, `${method} ${path}`).not.toBe(404)
@@ -209,6 +209,9 @@ describe('/api/auth/*: la lista blanca', () => {
       expect((await pedir('POST', ruta)).statusCode, ruta).toBe(404)
     }
     expect((await pedir('GET', '/callback/x')).statusCode).toBe(404)
+    // los enlaces viejos, cerrados por el PR 19
+    expect((await pedir('GET', '/verify-email?token=x')).statusCode).toBe(404)
+    expect((await pedir('GET', '/reset-password/x')).statusCode).toBe(404)
   })
 
   it('las variantes de una ruta buena tampoco pasan: /sign-in/email/, //sign-in/email, /Sign-in/email', async () => {

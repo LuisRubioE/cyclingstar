@@ -103,8 +103,8 @@ export const DEVICE_COOKIE_DAYS = 180
 export const DEVICE_COOKIE_MAX_ACCOUNTS = 5
 
 /**
- * LA LISTA BLANCA DE `/api/auth/*` (docs/cuenta.md §8.1; D-29, I-06, O-21, 8-a): las once rutas de
- * better-auth que sirve el proxy. Todo lo demás bajo `/api/auth/*` da 404 sin llegar a better-auth, y
+ * LA LISTA BLANCA DE `/api/auth/*` (docs/cuenta.md §8.1; D-29, I-06, O-21, 8-a): las nueve rutas de
+ * better-auth que sirve el proxy (once hasta el PR 19, que quitó las dos de los enlaces viejos). Todo lo demás bajo `/api/auth/*` da 404 sin llegar a better-auth, y
  * better-auth lo cierra otra vez con `disabledPaths` (auth.ts). Ningún plugin ni ruta nueva entra sin
  * decidirlo aquí. `:token` es un segmento cualquiera.
  */
@@ -113,10 +113,8 @@ export const AUTH_ALLOWED_PATHS = [
   { method: 'POST', path: '/sign-in/email' },
   { method: 'GET', path: '/get-session' },
   { method: 'POST', path: '/sign-out' },
-  { method: 'GET', path: '/verify-email' },
   { method: 'POST', path: '/send-verification-email' },
   { method: 'POST', path: '/request-password-reset' },
-  { method: 'GET', path: '/reset-password/:token' },
   { method: 'POST', path: '/reset-password' },
   { method: 'POST', path: '/change-password' },
   { method: 'POST', path: '/delete-user' },

@@ -55,10 +55,9 @@ describe('la página de botón de confirmar (§5.2; PR 8)', () => {
     expect(pinta(`#token=${TOKEN}`)).not.toContain(TOKEN)
   })
 
-  /* La gracia de los enlaces viejos (LEGACY_LINK_GRACE_DAYS, hasta el PR 19). */
-  it('el enlace viejo con ?token= también espera al botón', () => {
-    const html = pinta(`?token=${TOKEN}`)
-    expect(pieza(html, 'Button', 'Confirm my email')).toMatch(/data-state="ready"/)
+  /* Los enlaces viejos, con el token en la consulta, los cerró el PR 19. */
+  it('el enlace viejo, con ?token=, ya no da el botón de confirmar', () => {
+    expect(pinta(`?token=${TOKEN}`)).not.toContain('Confirm my email')
     expect(red).not.toHaveBeenCalled()
   })
 
@@ -96,7 +95,7 @@ describe('la página de botón de confirmar (§5.2; PR 8)', () => {
   })
 
   it('caducado o usado: el texto de authErrorText, el correo y Send me a new link, y Log in', () => {
-    for (const html of [pinta('', { phase: 'expired' }), pinta('?error=TOKEN_EXPIRED')]) {
+    for (const html of [pinta('', { phase: 'expired' })]) {
       expect(html).toMatch(
         /<p role="alert"[^>]*>This link has expired or has already been used\.<\/p>/,
       )
