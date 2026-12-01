@@ -19,8 +19,7 @@ import { type FieldProblem, newPasswordProblem } from '../domain/entryForms'
  * Al 200, `/login` con su final (`Password saved`). El token caducado o usado (`INVALID_TOKEN`) cambia la
  * página a lo que pasó y sus dos salidas; sin token, la de pedir otro.
  *
- * El enlace viejo (`LEGACY_LINK_GRACE_DAYS`, hasta el PR 19) pasa por la API, que redirige aquí con
- * `?token=…` o con `?error=…`: lo lee `readEmailLink`, como el nuevo.
+ * El enlace viejo, con el token en la consulta, lo cerró el PR 19: sin `#token=` la página está incompleta.
  */
 
 /** Con el token, el enlace gastado (`INVALID_TOKEN`) o el incompleto (sin token). */
@@ -38,10 +37,9 @@ export function ResetPassword({ initial = {} }: { initial?: Partial<ResetState> 
   const navigate = useNavigate()
   const location = useLocation()
   // el token se lee una vez: la barra lo pierde enseguida (`forgetLinkToken`)
-  const [link] = useState(() => readEmailLink(location.hash, location.search))
+  const [link] = useState(() => readEmailLink(location.hash))
   const [phase, setPhase] = useState<ResetPhase>(
-    initial.phase ??
-      (link.kind === 'token' ? 'form' : link.kind === 'error' ? 'expired' : 'incomplete'),
+    initial.phase ?? (link.kind === 'token' ? 'form' : 'incomplete'),
   )
   const [password, setPassword] = useState('')
   const [problem, setProblem] = useState(initial.problem ?? null)
