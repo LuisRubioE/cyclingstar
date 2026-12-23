@@ -1,0 +1,335 @@
+# E5 · La transparencia del motor: encargo compartido para todos los agentes
+
+Este fichero es el brief que lee TODO agente que participe en el diseño de E5, sea cartógrafo,
+proponente, juez, arquitecto, redactor, refutador, corrector o auditor. Léelo entero antes de hacer
+nada.
+
+## 1. Qué se encarga
+
+El encargo E5 está en `docs/encargos.md` (sección «E5 · La transparencia del motor», l. 353 a 372).
+Léelo entero y literal, y también el principio del mismo fichero hasta E1 (l. 1 a 72): la regla de
+arranque, el orden de los encargos y sus tres avisos, sobre todo el segundo, el del método. Su porqué
+razonado está en `docs/agenda.md`: §4.4 (l. 321 a 376, el contrato del mundo con el jugador, con las
+cinco opciones y la objeción del dueño), §4.5 (l. 378 a 386, la auditabilidad del resultado), la fila
+7 de §0.1 (l. 40), la fila D16 (l. 1428) y el punto 3 de §8 (l. 1563 a 1565, la regla que sigue
+abierta). Y lo que E2 le dejó a E5 está en `docs/retransmision.md` §19.2 (l. 12670, l. 12690 y la zona
+gris de l. 12700), §19.4 (l. 12724 y 12731) y §19.5 (l. 12735 a 12757, la doctrina de versiones).
+
+Resumen operativo, que NO sustituye a leer el original, y que ya descuenta lo que el §2 dice que
+cambió:
+
+1. **Las notas de versión para jugadores.** Cada cambio del motor que un jugador pueda notar se le
+   cuenta en inglés (el idioma de la interfaz de hoy) y en términos de juego: qué cambia, qué va a
+   notar en su corredor, desde qué día de juego y qué puede hacer. Hoy no existe ninguna, y lo único
+   que ve de una versión es un número (§2.3).
+2. **«Por qué perdí».** La explicación de su carrera que el jugador puede comprobar: qué ordenó, qué
+   hizo su corredor, dónde se decidió la etapa para él y por qué. Tiene dos usos y los dos mandan: la
+   defensa contra «el juego hace lo que quiere», y que el informe de una carrera sirva para corregir
+   el plan de la siguiente. Buena parte de la materia prima ya existe repartida en cuatro sitios
+   (§2.2); lo que no existe es el cruce de la orden con lo que pasó y su porqué, que es la regla R23.6
+   de `docs/tactica.md` (l. 4870 a 4873) y que E2 dejó escrito que es de E5.
+3. **La regla de cuándo entran los cambios del motor**: en cualquier momento, solo en el cambio de
+   temporada, o según la clase del cambio. Hoy no hay regla: un cambio entra cuando su PR se fusiona
+   y Railway despliega (§2.3).
+4. **Cómo encajan las tres.** Cada etapa guarda la versión del motor que la corrió
+   (`stage_snapshots.engine_version`), así que la explicación de una etapa puede decir con qué reglas
+   se corrió, y una nota puede decir desde qué etapa vale. El diseño tiene que decir si las une y
+   cómo.
+
+**Fichero final:** `docs/transparencia.md`. **Tamaño esperado:** pequeño, de 700 a 1.200 líneas, en
+un solo lote. Es el diseño ÚNICO que se implementará después, por pasos: cada decisión tomada, cada
+pantalla con sus textos enteros en inglés, cada dato con su tabla o su tipo, cada constante con su
+valor y su porqué, y un final con el **plan de implementación por PR, con sus tests antes que su
+código**, como el §18 de `docs/cuenta.md`, una **sección de decisiones del dueño** con su valor por
+defecto razonado y lo que cambia si elige otra cosa, los riesgos y las fronteras. El dueño suele
+aceptar los valores por defecto, así que tienen que ser buenos. **Quien lo implemente será un agente
+que no tiene a quién preguntar**, y el texto se escribe contando con eso.
+
+**Aquí no se toca código de la app.** Nadie modifica ficheros fuera de `docs/diseno/e5-transparencia/`
+y `docs/transparencia.md`. Se puede ejecutar código en el scratchpad para medir (correr el motor, los
+tests, levantar la API local), nunca editarlo en el repositorio.
+
+## 2. Lo que ha cambiado desde que se escribió el encargo
+
+El texto de E5 se escribió antes de E2, E3 y E4, y varias de sus frases ya no son verdad o lo son a
+medias. Comprobado por el orquestador el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»).
+**Diseña sobre estas tablas y no sobre la letra del encargo**, y si encuentras otra afirmación que el
+código desmiente, dilo con la línea. La lección de B2 en `docs/epics.md` vale aquí entera: un
+documento que declara un estado falso es peor que no tener documento.
+
+### 2.1 Lo que el encargo da por hecho y hoy no es así
+
+| Lo que dice el encargo (o `agenda.md` §4.4 y §4.5)                    | Lo que hay hoy                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/balance.md` lleva «más de diez mil líneas»                      | **18.095 líneas** y 167 secciones `##`. El motor está en **`ENGINE_VERSION` 91** (`packages/engine/src/constants.ts` l. 853). La agenda hablaba de la versión 68 (l. 357)                                                                                                                                                                                                                                                                 |
+| Las etapas se guardan con «snapshot sellado»                          | **No hay sello.** `stage_snapshots` (`packages/db/src/schema.ts` l. 897 a 930) guarda `seed`, `engine_version`, `input`, `events` y `radio`, sin huella ni firma. En el código, «sellado» nombra otra cosa: las huellas congeladas de los tests del motor                                                                                                                                                                                 |
+| «`checkReplay` ya existe» y por eso la explicación «sale casi gratis» | `checkReplay` (`packages/engine/src/sim/raceRadio.ts` l. 25 a 55) **solo compara dos números de versión**: una etapa corrida con otro motor es «no fiel» y no se puede volver a correr. La usan la ruta de administración (`apps/api/src/routes/admin.ts` l. 551) y el script del dueño (`scripts/race-radio.mjs` l. 211, 259 y 288); `packages/db/src/raceRoutes.ts` l. 23 solo la nombra en un comentario. No hay nada para el jugador  |
+| «`apps/api/src/routes/admin.ts` en la parte del snapshot»             | `GET /api/admin/stage-snapshot/:raceId/:day` (l. 495 a 555), tras el token de administrador «y no puede dejar de estarlo» (l. 503 a 506): `input` lleva los atributos efectivos, el depósito y las órdenes de TODOS los corredores, y `seed` es la semilla exacta. **El snapshot no se le puede dar a un jugador**: «verificable» no puede querer decir entregar la entrada de la etapa                                                   |
+| Volver a correr la etapa explica lo que pasó                          | Con una subida de versión, volver a correrla cuenta otra carrera (`docs/retransmision.md` §19.5, punto 4; `docs/balance.md` l. 18004 a 18025). Por eso la casa congela al correr y lee lo congelado: los sucesos (`stage_snapshots.events`), la radio y, desde E2, la línea temporal (`stage_timelines`, `schema.ts` l. 942 a 974). `Your last race` dejó de simular el 9 de octubre de 2026 (`packages/db/src/raceReport.ts` l. 87 a 98) |
+| El jugador «no ha visto ni uno» de los cambios                        | Sigue siendo verdad, y hay un matiz: ve `Engine version 91` en `System status` de la portada (`apps/web/src/pages/Home.tsx` l. 65 a 95, de `GET /health`, `apps/api/src/routes/health.ts` l. 21 a 55). Un número que cambia sin explicación                                                                                                                                                                                               |
+| Las notas van «en su idioma»                                          | La interfaz está solo en inglés (`Claude.md` l. 8). Los idiomas son de E10. E5 escribe en inglés y deja las notas de forma que se puedan traducir                                                                                                                                                                                                                                                                                         |
+| «Depende de D13», la retransmisión (`agenda.md` l. 1428)              | **E2 está en producción y encendido**: `Watch`, `Report`, la radio desde la línea y el velo (`GET /health` del 23 de diciembre: `broadcastWatch` y `spoilerMode` en `on`)                                                                                                                                                                                                                                                                 |
+| El 17d de la táctica hará «el informe que cruza orden con hecho»      | Del 17d (`docs/tactica.md` l. 6979) solo se hizo «deja de re-simular». El cruce (R23.6) no lo ha hecho nadie, y E2 lo dejó en la frontera con E5 (`docs/retransmision.md` l. 12670, 12700 y 12724; `raceReport.ts` l. 95 a 97: «lo que queda del 17d (cruzar orden con hecho) reescribe esta función y conserva el horizonte»)                                                                                                            |
+
+### 2.2 Lo que ya existe para «por qué perdí»
+
+Cuatro piezas en producción y dos más que nadie enseña junto. El diseño **se apoya en ellas y no las
+duplica**.
+
+| Pieza                                  | Dónde                                                                                                                                                                                                                     | Qué da                                                                                                                                                                                                                                                                                         | Qué le falta                                                                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| El panel `Your last race`              | `apps/web/src/components/LastRaceReport.tsx` (en `RiderProfile`) y su gemelo de `Home.tsx` (`LastRaceCard`, l. 265 a 311); `GET /api/riders/me/last-race` (`apps/api/src/routes/riders.ts` l. 315 a 357); `raceReport.ts` | Puesto, hueco, puntos; `How the stage unfolded` (dos frases fijas, l. 203 a 217); `Your orders` con **4 de los 11 campos** de la hoja (l. 174 a 179 frente a `stage_orders`, `schema.ts` l. 765 a 809); `What happened to you` (los momentos del acta); y un veredicto                         | El veredicto (`apps/web/src/domain/narration.ts` l. 16 a 28) son ocho frases elegidas por el puesto: no mira qué pasó. Solo la ÚLTIMA etapa conocida. No cruza orden con hecho |
+| El parte del corredor (`StageEffort`)  | `packages/engine/src/stage/types.ts` l. 587 a 631 (v47); guardado para todos en `rider_daily_log.parte` (`schema.ts` l. 1311; `packages/db/src/stageRun.ts` l. 763 y 836)                                                 | Km al frente, en fuga y descolgado; ataques y saltos; cerillos; reserva gastada; en qué se fue el depósito (cinco conceptos); **`pajaraKm`** y **`descuelgueKm`**. Lo pinta `apps/web/src/components/RaceEffortLog.tsx` (l. 100 a 111): `lost the bunch at km 143`, `ran empty at km 151`      | Dice dónde, no por qué. Vive en otra pantalla que el informe                                                                                                                   |
+| La línea temporal de la etapa          | `stage_timelines`; tipos en `packages/shared/src/broadcast/timeline.ts`                                                                                                                                                   | En qué grupo va cada corredor en cada bloque de 100 m (`move`), el reloj de cada grupo (`clock`), los percances con su tiempo perdido (`mishap`), quién tira y por qué en los km de radio, los sucesos con su hora de enseñarse, las pancartas, el tiempo y el perfil. Es lo que pinta `Watch` | No lleva energía ni el motivo de ninguna decisión. Las etapas de antes del paso 5 de E2, las cronos sin línea y las lápidas no la tienen                                       |
+| Los sucesos congelados y el acta       | `stage_snapshots.events`; `apps/api/src/chronicle.ts`; `Report` (`apps/web/src/pages/StageReport.tsx`), pública                                                                                                           | Los sucesos del motor con sus protagonistas y sus `datos`, también los que no se narran (telemetría con `narra: 0`, `docs/balance.md` l. 17926); el acta redactada al leer                                                                                                                     | El mapa 01 tiene que decir qué sucesos y qué `datos` hay de verdad                                                                                                             |
+| El consejo antes de correr             | `apps/web/src/domain/raceOrdersAdvice.ts` (v58), en `RaceOrders`                                                                                                                                                          | Avisa de la orden que no encaja con la etapa. Es la mitad «antes» de R22.G (`docs/tactica.md` l. 6300 a 6305)                                                                                                                                                                                  | La mitad «después»: el informe que lo cierra                                                                                                                                   |
+| Lo que el motor calcula y nadie guarda | `StageOutput` (`types.ts` l. 634 a 661): `tank`, `workUnits`, `customsRevisions`; y lo que solo vive dentro del bucle                                                                                                     | Nada todavía                                                                                                                                                                                                                                                                                   | Saber qué haría falta guardar para decir un porqué, y a qué precio (§5, el motor)                                                                                              |
+
+### 2.3 Lo que no existe
+
+1. **Ninguna nota para el jugador**: ni tabla, ni página, ni ruta. Los dieciséis `kind` de las
+   noticias (`packages/shared/src/news.ts` l. 28 a 83) son de carreras, lesiones, contratos, retiradas
+   y maillots; los nueve avisos (`packages/shared/src/account/notices.ts` l. 11 a 21) tampoco tienen
+   uno.
+2. **El cruce de la orden con lo hecho y su porqué** (R23.6): «tu cita era el km 80; a esa altura tu
+   grupo estaba cerrando un intento y tu apetito era 0,04. Es donde el jugador aprende, y hoy no
+   existe» (`docs/tactica.md` l. 4870 a 4873).
+3. **Una explicación para cualquier etapa propia**, no solo la última, y un sitio único donde leerla.
+4. **Una regla de entrada de los cambios.** Hoy un cambio del motor entra al fusionar su PR: Railway
+   despliega y el siguiente tick ya corre con él (`docs/ops.md` l. 276 a 301). La versión entra en la
+   semilla de cada etapa (`stageSeed`, `stageRun.ts` l. 88 y 490), así que una subida cambia el azar
+   de todo lo que se corra después. Hay dos precedentes de entrada cuidada de un cambio en un mundo
+   vivo, los dos de la v87: congelar antes de desplegar (`ops.md` l. 303 a 341) y la transición de
+   diez días de juego (`ops.md` l. 343 a 363).
+5. **La versión con que se corrió una etapa, a la vista del jugador.** Se guarda en
+   `stage_snapshots.engine_version` y en `stage_timelines.engine_version`; el mapa 02 dice si alguna
+   ruta la sirve.
+6. **El aviso de que el motor cambia** en las condiciones de uso: `apps/web/src/pages/Terms.tsx`
+   (l. 13 a 47) no lo dice, y `docs/encargos.md` (l. 801 a 802) lo pedía para la beta.
+
+### 2.4 Lo que el dueño decidió después del encargo y acota a E5
+
+1. **El juego manda dos correos y ninguno más** (recuperar la contraseña y confirmar el registro;
+   `docs/diseno/e4-cuenta/00-encargo.md` §9.3). Una nota de versión no va nunca por correo.
+2. **Los avisos son solo del navegador y de la app** (`docs/cuenta.md` §13, l. 1526 a 1832): un
+   catálogo cerrado de nueve, `NOTICE_DAILY_CAP` de 3 al día, silencio de 22 a 8, y cada aviso con su
+   gemelo en la web para quien no tiene avisos. Un aviso nuevo entra por ese catálogo y con esas
+   reglas.
+3. **Nada destripa** (`docs/retransmision.md` §11.9, l. 7230 a 7284, y D-42): ningún aviso ni pantalla
+   enseña un resultado que el jugador aún no ha visto. Toda ruta declara su política de destripe o el
+   servicio no arranca (§14.5), y lo que cuente una etapa se lee a horizonte: la «Last race» es la de
+   la última etapa CONOCIDA (D-47).
+4. **Las pantallas nuevas entran por la puerta de E3** (`docs/visual.md` l. 3630 y su §5.5).
+5. **Sobre la pregunta 7**, textual: «El motor no debe cambiar tanto una vez que el juego lo
+   consideremos acabado, testeado, y hagamos el reset.» (`docs/agenda.md` l. 353 a 354). La agenda
+   discrepa con tres datos y propone la regla como «un seguro barato» (l. 355 a 376).
+6. **El dueño era el único jugador** el 10 de octubre («El dueño es hoy el único jugador»,
+   `docs/diseno/e2-retransmision/implementacion.md` l. 17) y el 19 de noviembre
+   (`docs/diseno/e4-cuenta/00-encargo.md` l. 309 a 310). Desde E4 las cuentas nuevas las aprueba un
+   administrador por tandas. Si hoy hay más jugadores es pregunta al dueño (§9).
+7. **El mundo de producción se reinicia antes del lanzamiento** (`docs/ops.md` l. 328 a 329). Si
+   sigue previsto, también es pregunta al dueño.
+
+### 2.5 Producción hoy
+
+`GET https://www.cyclingstar.app/health`, el 23 de diciembre de 2026 a las 16:15 UTC:
+`engineVersion` 91, `gameDay` 329, `tickIntervalMinutes` 360, `broadcastWatch` y `spoilerMode` en
+`on`. De ahí, calculado: el mundo nació el 2 de octubre de 2026 a las 07:18:31 UTC (coincide con
+`docs/ops.md` l. 292 a 293); un día de juego son 6 horas y una temporada, 364 días de juego, o sea
+**91 días reales**; y el mundo llega al día 364, el primer cambio de temporada con E2 encendido,
+hacia el **1 de enero de 2027 a las 07:18 UTC**, si nadie lo avanza a mano. La regla exacta del
+cambio de temporada (`packages/db/src/rollover.ts` l. 20 a 25; `currentSeason`,
+`packages/shared/src/time.ts` l. 11 a 13) la comprueba el mapa 01.
+
+### 2.6 Nombres que chocan
+
+- **E5** aquí es el encargo de `docs/encargos.md`. En `docs/epics.md` (l. 255) E5 es la épica del
+  clima, ya hecha.
+- **El 17d** aquí es el paso de la táctica (`docs/tactica.md` l. 6979). En
+  `docs/diseno/e3-visual/implementacion.md` hay otro 17d, el del maillot del NPC, que no tiene nada
+  que ver.
+- **Replay**: `StageReplay.tsx` es la página de la etapa. «Volver a correr la etapa» es simularla
+  otra vez desde su snapshot, que es lo que `checkReplay` guarda.
+- **Report**, la pestaña y la página del acta de una etapa; **`Your last race`**, el panel del
+  corredor; **el parte**, `StageEffort`. Son tres cosas.
+- **Cambio de temporada** es lo que el código llama `rollover`.
+
+## 3. Las preguntas que el diseño tiene que contestar
+
+No son las secciones del documento: son lo que ninguna propuesta puede dejar sin decidir.
+
+**Las notas.** Qué cambios merecen nota y cuáles no (un cambio de conducta, una constante, una
+observación que no mueve ninguna carrera, un cambio solo de pantalla). Quién la escribe, cuándo y
+quién la aprueba. Qué relación tiene con `docs/balance.md`, que seguirá siendo el registro de quien
+toca el motor: una fuente o dos, y cómo se evita que diverjan. Dónde se guarda (un fichero del
+repositorio, una tabla) y dónde se lee. Su forma: título, qué cambia, qué notarás, desde cuándo, qué
+puedes hacer. Qué prueba obliga a que una subida de `ENGINE_VERSION` no llegue a producción sin su
+nota. Si se escriben hacia atrás las 91 versiones o se empieza de cero con un «así corre hoy». Si
+avisa por el navegador y con qué texto. Cómo quedan para E10.
+
+**«Por qué perdí».** De qué etapas (la última, cualquiera propia), de quién (el corredor propio; los
+de su equipo cuando haya mánagers es de E9). Con qué datos, pieza a pieza, y qué frase sale de cada
+dato. Qué estructura tiene: la orden, lo que pasó, dónde se decidió, por qué, qué cambiar. Qué
+significa «verificable» sin entregar el snapshot: a qué puede ir el jugador a comprobar cada frase.
+Qué se dice cuando el dato no existe, porque inventar un porqué es peor que callarlo. Qué pasa con
+las etapas sin línea, las cronos, los abandonos y las etapas corridas con otra versión. Si vale
+también para «por qué gané». Cuánto cuesta servirlo. Y el horizonte: nada de una etapa velada.
+
+**La regla.** Las tres familias (cualquier momento; solo en el cambio de temporada; por clases) con
+lo que cuesta cada una en este juego: una temporada son 91 días reales, así que «solo en el cambio de
+temporada» son cuatro ventanas al año, y un defecto no espera tres meses. Qué clases hay, quién
+decide a cuál pertenece un cambio y con qué criterio medible. Qué es «entrar»: desplegar, o empezar a
+valer un día de juego. Qué pasa con una vuelta a medias. Con cuánta antelación se avisa. Y qué vale
+mientras el mundo sea de pruebas.
+
+## 4. Qué leer del repositorio (mínimo del encargo, ampliado)
+
+- **El motor**: `packages/engine/src/constants.ts` (la historia de versiones, en el comentario que
+  termina en `ENGINE_VERSION`, l. 853), `sim/raceRadio.ts` (`checkReplay`), `stage/types.ts`
+  (`StageInput`, `StageOutput`, `StageEffort`, `RaceEvent`, `StageProbe`, `Incident`),
+  `stage/simulate.ts` en lo que emite y en lo que decide sin emitir, `stage/events.ts`, `stage/rng.ts`
+  (`stageSeed`), `index.test.ts` (la prueba de la versión, l. 387 y l. 469), `Claude.md`.
+- **Datos**: `packages/db/src/schema.ts` (`stage_orders`, `stage_results`, `stage_snapshots`,
+  `stage_timelines`, `race_watch`, `rider_daily_log`, `news`, `notice_log`, `worlds`), `stageRun.ts`,
+  `raceReport.ts`, `timelines.ts`, `horizon.ts`, `rollover.ts`, `tick.ts`, `notices.ts`, `news.ts`,
+  `transicionE1.ts`, `raceRoutes.ts`.
+- **API**: `apps/api/src/routes/riders.ts` (`last-race`), `routes/races.ts`, `routes/broadcast.ts`,
+  `routes/admin.ts` (el snapshot), `routes/health.ts`, `routes/notices.ts`, `stageReplay.ts`,
+  `stageHistory.ts`, `chronicle.ts`, `spoiler.ts`, `push/`, y los tests del velo
+  (`spoilerRegistry.test.ts`, `spoilerCanary.test.ts`).
+- **Web**: `apps/web/src/components/LastRaceReport.tsx`, `LastRaceReady.tsx`, `RaceEffortLog.tsx`,
+  `apps/web/src/pages/Home.tsx`, `RiderProfile.tsx`, `StageReport.tsx`, `StageWatch.tsx`,
+  `RaceOrders.tsx`, `News.tsx`, `HowToPlay.tsx`, `Terms.tsx`, `apps/web/src/domain/narration.ts`,
+  `raceOrdersAdvice.ts`, `apps/web/src/notifications/push.ts`, `App.tsx` (las rutas).
+- **Compartido**: `packages/shared/src/broadcast/timeline.ts`, `wire.ts`, `cues.ts`,
+  `packages/shared/src/news.ts`, `account/notices.ts`, `contracts.ts` (`lastRaceResponseSchema`,
+  `stageEffortSchema`, `healthSchema`).
+- **Documentos**: `docs/encargos.md` y `docs/agenda.md` (lo del §1), `docs/balance.md` (la cabecera;
+  de la v79 al final, l. 14695 a 18095; la v91, l. 17909 a 17981; la corrección del paso 12,
+  l. 18004 a 18031; y todo lo que el dueño ha dicho de versiones, cambios, quejas y de no entender
+  una carrera), `docs/tactica.md` (R22, R23 y el paso 17), `docs/retransmision.md` (§11.9, §12, §14.5,
+  §19.2 a §19.5 y §20, DD-25), `docs/cuenta.md` (§13 y §20), `docs/visual.md` (§5.5 y l. 3630),
+  `docs/ops.md` (despliegue y las dos transiciones de la v87), `docs/epics.md`, `docs/motor.md`,
+  `SPEC.md` (§6.1, §6.15, §6.17 y §6.18), `docs/navegacion.md`.
+- **Los mapas de `mapas/`**, en cuanto existan. Son la base de hechos: no repitas su lectura del
+  código salvo para comprobar algo dudoso, y si el mapa se equivoca, dilo con la línea.
+
+## 5. Las fronteras: lo que E5 roza y no es suyo
+
+Si E5 los toca, se escribe la frontera y se sigue.
+
+| Encargo                      | Lo que es de E5                                                                                                                                                                                                                                                                                                                                                                                                              | Lo que no                                                                                                                       |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| El motor                     | decir qué cambios se cuentan y cuándo entran; leer lo que el motor ya emite. **`ENGINE_VERSION` sigue en 91 y ninguna carrera cambia.** Si una propuesta necesita que el motor guarde algo más, lo dice, lo justifica y le pone precio: observar no sube la versión (`docs/retransmision.md` §19.5, regla 1), pero tocar `packages/engine/` cuesta los ocho tramos de bancos del CI. Si se permite es pregunta al dueño (§9) | cambiar una regla, una constante o una tirada; la táctica y el entrenamiento                                                    |
+| La táctica (su 17d)          | el cruce de la orden con lo hecho (R23.6), que reescribe `getRiderLastRaceReport` y conserva el horizonte                                                                                                                                                                                                                                                                                                                    | el consejo de antes de correr (R22.G, `raceOrdersAdvice`), las órdenes y sus palancas                                           |
+| E2 · la retransmisión        | leer el acta, la voz y la línea, a horizonte                                                                                                                                                                                                                                                                                                                                                                                 | cambiar lo que se graba, el formato de la línea, `Watch`, `Report` o el velo. E2 no añade al acta nada que explique una derrota |
+| E3 · el sistema visual       | decir qué pantallas y qué componentes nuevos hacen falta                                                                                                                                                                                                                                                                                                                                                                     | el sistema: lo nuevo entra por su §5.5                                                                                          |
+| E4 · la cuenta               | pedir un aviso nuevo por su catálogo, con sus topes; proponer la frase de las condiciones                                                                                                                                                                                                                                                                                                                                    | el envío, el permiso, la baja, `Terms` y su versión                                                                             |
+| E6 · la experiencia          | decir qué pantallas hay y qué preguntas contestan                                                                                                                                                                                                                                                                                                                                                                            | dónde viven en los menús, el tutorial, el primer mes                                                                            |
+| E7 · el gobierno del mundo   | la regla de cuándo entra un cambio y lo que se le cuenta al jugador                                                                                                                                                                                                                                                                                                                                                          | quién tiene permiso para publicar o corregir una nota, los papeles, el registro de auditoría                                    |
+| E9 · el juego entre personas | la explicación del corredor propio                                                                                                                                                                                                                                                                                                                                                                                           | lo que un mánager ve de sus corredores humanos, y lo que se ve de las órdenes de otro                                           |
+| E10 · el multiidioma         | notas y explicaciones como plantilla y datos, nunca texto guardado ya redactado si se puede evitar (`docs/retransmision.md` §12.11)                                                                                                                                                                                                                                                                                          | las lenguas                                                                                                                     |
+| E13 · la enciclopedia        | nada                                                                                                                                                                                                                                                                                                                                                                                                                         | la historia del mundo y sus récords                                                                                             |
+
+## 6. El método (el de `docs/diseno/README.md`, en modo ahorro)
+
+E5 es pequeño y el dueño pide gastar pocos tokens. Se hacen todas las fases, con menos agentes, **uno
+a la vez** y del mismo modelo que el orquestador. El modelo más reciente es `docs/diseno/e4-cuenta/`.
+
+| Fase                      | Quién                                                                       | Salida                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 0. Reconocimiento         | el orquestador                                                              | `00-encargo.md`, `ESTADO.md` y las preguntas al dueño                                     |
+| 1. Mapas                  | 3 cartógrafos                                                               | `mapas/01..03-*.md` (150 a 300 l. cada uno)                                               |
+| 2. Propuestas             | 2 proponentes independientes                                                | `propuestas/<lente>.md` (300 a 500 l.)                                                    |
+| 3. Juicios                | 2 jueces: el motor y el coste; la cobertura y la fidelidad al dueño         | `juicios/<foco>.md` y `.json`                                                             |
+| 4. Síntesis               | 1 arquitecto y 1 redactor                                                   | `juicios/veredicto.json`, `borrador/00-esqueleto.md`, glosario, decisiones `D-nn` y el v0 |
+| 5. Refutación             | 2 refutadores: contra el motor y el código; por cobertura y contra el dueño | `refutaciones/hallazgos-*.json`                                                           |
+| 6. Corrección y auditoría | 1 corrector y 1 auditor                                                     | `refutaciones/correcciones.json` y `resultado-final.json`                                 |
+| 7. Ensamblado             | el orquestador                                                              | `docs/transparencia.md` y el PR en borrador                                               |
+
+**Los tres mapas**, para que cada agente sepa dónde está cada hecho:
+
+1. `mapas/01-motor-y-replay.md` · **El motor, el replay y las versiones**: qué entra y qué sale de
+   una etapa, qué se congela y dónde, qué hace de verdad `checkReplay`, el RNG sembrado y la semilla,
+   qué sabe el motor de cada corredor y de cada decisión y qué de eso llega a algún sitio guardado,
+   qué le pasa a cada pieza con una subida de versión, cómo llega hoy un cambio a producción, el
+   cambio de temporada y las ventanas del calendario.
+2. `mapas/02-lo-que-se-cuenta.md` · **Lo que E2 ya cuenta, lo que la API manda y lo que la web
+   enseña**: las cuatro piezas del §2.2 de punta a punta (dato, ruta, política de destripe y
+   pantalla), las órdenes que el jugador da frente a las que el informe enseña, lo que se ve hoy de
+   una versión, las noticias y los avisos como canales posibles de una nota, y las reglas del velo y
+   de E3 que una pantalla nueva tiene que cumplir.
+3. `mapas/03-corpus.md` · **El corpus del dueño**: lo que ha dicho de versiones, de cambios del
+   motor, de quejas y de no entender una carrera, con cita textual, fichero, línea y fecha o versión
+   (`[DUEÑO n]`); lo que dicen los documentos (`[DOC n]`); el ritmo real de las subidas de versión; y
+   las contradicciones.
+
+Las instrucciones de cada fase van en su fichero (`00-fase-mapas.md`, `01-fase-propuestas.md`…), que
+el orquestador escribe antes de lanzarla.
+
+## 7. Reglas de escritura, para todos
+
+1. **Castellano**, en el registro de `docs/cuenta.md` y `docs/retransmision.md`: preciso, sin
+   relleno, sin marketing. **Todo lo que ve el jugador va en INGLÉS** (regla de `Claude.md`): las
+   notas, la explicación, los avisos y las pantallas se escriben enteros y se etiquetan
+   («(pantalla)», «(aviso)», «(nota)»).
+2. **Toda afirmación sobre el código cita fichero y líneas.** Toda cifra dice si es **medida** (y
+   cómo) o **estimada**. Si no lo sabes, escribe «no lo sé» o «no está en el código»; inventar es el
+   peor fallo posible.
+3. **Nada de rayas ni guiones en medio de una frase** (ni la raya larga, ni la corta, ni un guion
+   entre espacios). Se usan comas, paréntesis, dos puntos o punto y seguido. Los rangos se escriben
+   con «a» («l. 353 a 372»). Solo se admite un guion en un título del tipo `Título - Subtítulo`. Si un
+   texto literal del código lleva una raya, se cita en un bloque de código o se resume sin ella.
+4. **Valores concretos, no adjetivos.** Una regla es una condición que un test puede comprobar; un
+   plazo, una cifra en días de juego y en días reales; una pantalla, sus textos enteros; una nota de
+   ejemplo, escrita entera sobre una versión de verdad (la v91 sirve: `docs/balance.md` l. 17909 a
+   17981).
+5. Las reglas de `Claude.md` siguen valiendo: TypeScript estricto (prohibido `any`), Zod en los
+   bordes, migraciones solo con drizzle-kit, `pnpm exec` y nunca `npx`. E5 no cambia ninguna carrera.
+6. Cuando cites al dueño, cita **textual** y di de dónde (fichero, línea y fecha o versión).
+7. `prettier --check .` corre en el CI sobre todo `docs/`. No alinees tablas a mano: el orquestador
+   pasa `prettier` antes de cada commit.
+8. **Producción (https://www.cyclingstar.app), solo GET de lectura.** Todo lo demás, en local.
+9. **Nunca `playwright install`**: Chromium está en `/opt/pw-browsers`. Los temporales, en el
+   scratchpad y nunca en `/tmp` a secas; un `rm` con una ruta en variable, siempre con
+   `"${S:?}/..."`.
+10. **Informe final al orquestador: 12 líneas como máximo.** Qué fichero has escrito, cuántas líneas,
+    las 3 a 5 cosas más importantes y lo que no has podido comprobar. El valor va en el fichero.
+11. No edites ficheros de otros agentes salvo que tu rol lo diga. No hagas commits ni push: lo hace
+    el orquestador. GitHub, si hiciera falta, solo con `gh api`.
+
+## 8. El entorno de trabajo
+
+El repositorio está en `/home/user/cyclingstar`, en la rama `claude/charming-mendel-7mr051`. **El
+directorio en que arranca la sesión es otro proyecto (`/home/user/HIS`) y no se toca ni se lee**: usa
+siempre rutas absolutas.
+
+El scratchpad es `/tmp/claude-0/s/230765195354/scratchpad`. Dentro, `repo/` es un clon de `8e2eb4e`
+con las dependencias instaladas (`pnpm install --frozen-lockfile`) y compilado (`pnpm exec tsc -b`):
+úsalo para correr el motor, los tests o la API sin tocar el repositorio (comprobado:
+`pnpm exec vitest run packages/engine/src/sim/raceRadio.test.ts -t checkReplay` pasa). Cada agente
+trabaja en su propio subdirectorio (`<scratchpad>/<tu-rol>/`).
+
+El clon es superficial (un solo commit): no hay historia de git. El ritmo de las versiones sale de
+`docs/balance.md` y de la cabecera de `constants.ts`, no de `git log`.
+
+## 9. Lo que el dueño ha añadido durante el diseño
+
+### 9.1 Las preguntas de la fase 0 (23 de diciembre de 2026)
+
+El orquestador le hizo cuatro preguntas, cada una con su recomendación delante. **Sin contestar
+todavía**: hasta que conteste, vale la recomendación como hipótesis de trabajo y ningún agente la da
+por decidida.
+
+1. Si hay ya más jugadores que él y si sigue previsto reiniciar el mundo antes de abrir. Hipótesis:
+   sigue siendo el único, y habrá reinicio.
+2. La regla de cuándo entran los cambios del motor. Recomendación: por clases. Los arreglos de
+   defectos, cuando estén listos y con su nota; lo que cambia cuánto vale un atributo o una orden,
+   solo en el cambio de temporada y avisado antes; y mientras el mundo sea de pruebas, todo entra
+   cuando esté, con su nota.
+3. Si E5 puede pedir al motor que guarde algo más, solo observando, sin cambiar ninguna carrera ni
+   subir la versión, como hizo E2 con sus tres ganchos. Recomendación: sí, solo si los mapas
+   demuestran que lo guardado no basta para decir el porqué, y en un PR aparte.
+4. Qué quiere decir «verificable». Recomendación: que cada frase de la explicación apunte a un
+   momento guardado que el jugador puede ver en `Watch` o en el acta; sin sellos criptográficos y sin
+   darle la entrada de la etapa.
