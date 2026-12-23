@@ -126,9 +126,10 @@ duplica**.
 6. **El dueño era el único jugador** el 10 de octubre («El dueño es hoy el único jugador»,
    `docs/diseno/e2-retransmision/implementacion.md` l. 17) y el 19 de noviembre
    (`docs/diseno/e4-cuenta/00-encargo.md` l. 309 a 310). Desde E4 las cuentas nuevas las aprueba un
-   administrador por tandas. Si hoy hay más jugadores es pregunta al dueño (§9).
-7. **El mundo de producción se reinicia antes del lanzamiento** (`docs/ops.md` l. 328 a 329). Si
-   sigue previsto, también es pregunta al dueño.
+   administrador por tandas. Si hoy hay más jugadores se le preguntó al dueño, que aceptó seguir con
+   la hipótesis de que sigue siendo el único (§9.1, punto 1).
+7. **El mundo de producción se reinicia antes del lanzamiento** (`docs/ops.md` l. 328 a 329). El
+   dueño aceptó seguir con la hipótesis de que sigue previsto (§9.1, punto 1).
 
 ### 2.5 Producción hoy
 
@@ -218,18 +219,18 @@ mientras el mundo sea de pruebas.
 
 Si E5 los toca, se escribe la frontera y se sigue.
 
-| Encargo                      | Lo que es de E5                                                                                                                                                                                                                                                                                                                                                                                                              | Lo que no                                                                                                                       |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| El motor                     | decir qué cambios se cuentan y cuándo entran; leer lo que el motor ya emite. **`ENGINE_VERSION` sigue en 91 y ninguna carrera cambia.** Si una propuesta necesita que el motor guarde algo más, lo dice, lo justifica y le pone precio: observar no sube la versión (`docs/retransmision.md` §19.5, regla 1), pero tocar `packages/engine/` cuesta los ocho tramos de bancos del CI. Si se permite es pregunta al dueño (§9) | cambiar una regla, una constante o una tirada; la táctica y el entrenamiento                                                    |
-| La táctica (su 17d)          | el cruce de la orden con lo hecho (R23.6), que reescribe `getRiderLastRaceReport` y conserva el horizonte                                                                                                                                                                                                                                                                                                                    | el consejo de antes de correr (R22.G, `raceOrdersAdvice`), las órdenes y sus palancas                                           |
-| E2 · la retransmisión        | leer el acta, la voz y la línea, a horizonte                                                                                                                                                                                                                                                                                                                                                                                 | cambiar lo que se graba, el formato de la línea, `Watch`, `Report` o el velo. E2 no añade al acta nada que explique una derrota |
-| E3 · el sistema visual       | decir qué pantallas y qué componentes nuevos hacen falta                                                                                                                                                                                                                                                                                                                                                                     | el sistema: lo nuevo entra por su §5.5                                                                                          |
-| E4 · la cuenta               | pedir un aviso nuevo por su catálogo, con sus topes; proponer la frase de las condiciones                                                                                                                                                                                                                                                                                                                                    | el envío, el permiso, la baja, `Terms` y su versión                                                                             |
-| E6 · la experiencia          | decir qué pantallas hay y qué preguntas contestan                                                                                                                                                                                                                                                                                                                                                                            | dónde viven en los menús, el tutorial, el primer mes                                                                            |
-| E7 · el gobierno del mundo   | la regla de cuándo entra un cambio y lo que se le cuenta al jugador                                                                                                                                                                                                                                                                                                                                                          | quién tiene permiso para publicar o corregir una nota, los papeles, el registro de auditoría                                    |
-| E9 · el juego entre personas | la explicación del corredor propio                                                                                                                                                                                                                                                                                                                                                                                           | lo que un mánager ve de sus corredores humanos, y lo que se ve de las órdenes de otro                                           |
-| E10 · el multiidioma         | notas y explicaciones como plantilla y datos, nunca texto guardado ya redactado si se puede evitar (`docs/retransmision.md` §12.11)                                                                                                                                                                                                                                                                                          | las lenguas                                                                                                                     |
-| E13 · la enciclopedia        | nada                                                                                                                                                                                                                                                                                                                                                                                                                         | la historia del mundo y sus récords                                                                                             |
+| Encargo                      | Lo que es de E5                                                                                                                                                                                                                                                                                                                                                                                                                            | Lo que no                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| El motor                     | decir qué cambios se cuentan y cuándo entran; leer lo que el motor ya emite. **`ENGINE_VERSION` sigue en 91 y ninguna carrera cambia.** Si una propuesta necesita que el motor guarde algo más, lo dice, lo justifica y le pone precio: observar no sube la versión (`docs/retransmision.md` §19.5, regla 1), pero tocar `packages/engine/` cuesta los ocho tramos de bancos del CI. El dueño lo permite con una condición (§9.1, punto 3) | cambiar una regla, una constante o una tirada; la táctica y el entrenamiento                                                    |
+| La táctica (su 17d)          | el cruce de la orden con lo hecho (R23.6), que reescribe `getRiderLastRaceReport` y conserva el horizonte                                                                                                                                                                                                                                                                                                                                  | el consejo de antes de correr (R22.G, `raceOrdersAdvice`), las órdenes y sus palancas                                           |
+| E2 · la retransmisión        | leer el acta, la voz y la línea, a horizonte                                                                                                                                                                                                                                                                                                                                                                                               | cambiar lo que se graba, el formato de la línea, `Watch`, `Report` o el velo. E2 no añade al acta nada que explique una derrota |
+| E3 · el sistema visual       | decir qué pantallas y qué componentes nuevos hacen falta                                                                                                                                                                                                                                                                                                                                                                                   | el sistema: lo nuevo entra por su §5.5                                                                                          |
+| E4 · la cuenta               | pedir un aviso nuevo por su catálogo, con sus topes; proponer la frase de las condiciones                                                                                                                                                                                                                                                                                                                                                  | el envío, el permiso, la baja, `Terms` y su versión                                                                             |
+| E6 · la experiencia          | decir qué pantallas hay y qué preguntas contestan                                                                                                                                                                                                                                                                                                                                                                                          | dónde viven en los menús, el tutorial, el primer mes                                                                            |
+| E7 · el gobierno del mundo   | la regla de cuándo entra un cambio y lo que se le cuenta al jugador                                                                                                                                                                                                                                                                                                                                                                        | quién tiene permiso para publicar o corregir una nota, los papeles, el registro de auditoría                                    |
+| E9 · el juego entre personas | la explicación del corredor propio                                                                                                                                                                                                                                                                                                                                                                                                         | lo que un mánager ve de sus corredores humanos, y lo que se ve de las órdenes de otro                                           |
+| E10 · el multiidioma         | notas y explicaciones como plantilla y datos, nunca texto guardado ya redactado si se puede evitar (`docs/retransmision.md` §12.11)                                                                                                                                                                                                                                                                                                        | las lenguas                                                                                                                     |
+| E13 · la enciclopedia        | nada                                                                                                                                                                                                                                                                                                                                                                                                                                       | la historia del mundo y sus récords                                                                                             |
 
 ## 6. El método (el de `docs/diseno/README.md`, en modo ahorro)
 
@@ -310,26 +311,42 @@ con las dependencias instaladas (`pnpm install --frozen-lockfile`) y compilado (
 `pnpm exec vitest run packages/engine/src/sim/raceRadio.test.ts -t checkReplay` pasa). Cada agente
 trabaja en su propio subdirectorio (`<scratchpad>/<tu-rol>/`).
 
-El clon es superficial (un solo commit): no hay historia de git. El ritmo de las versiones sale de
-`docs/balance.md` y de la cabecera de `constants.ts`, no de `git log`.
+**El clon es completo desde el 23 de diciembre por la tarde** (712 commits en `main`, del 30 de julio
+al 23 de diciembre de 2026): hay historia de git. El orquestador midió con ella cuándo llegó cada
+versión del motor a `main` y lo dejó en `mapas/00-versiones-git.md`, que hay que leer con los mapas:
+las 91 versiones entraron entre el 30 de julio y el 2 de octubre de 2026, y desde entonces
+`ENGINE_VERSION` no ha cambiado. Las instrucciones con que se lanzaron los mapas decían que no había
+historia, porque se escribieron antes: vale lo que dice este párrafo. El clon de `<scratchpad>/repo`
+sigue sin historia: `git log` se pide en `/home/user/cyclingstar`.
 
 ## 9. Lo que el dueño ha añadido durante el diseño
 
 ### 9.1 Las preguntas de la fase 0 (23 de diciembre de 2026)
 
-El orquestador le hizo cuatro preguntas, cada una con su recomendación delante. **Sin contestar
-todavía**: hasta que conteste, vale la recomendación como hipótesis de trabajo y ningún agente la da
-por decidida.
+El orquestador le hizo cuatro preguntas, cada una con su recomendación delante. **El dueño contestó
+el mismo día, textual: «Usar recomendaciones».** Las cuatro quedan así, y mandan sobre todo lo demás
+de este fichero:
 
-1. Si hay ya más jugadores que él y si sigue previsto reiniciar el mundo antes de abrir. Hipótesis:
-   sigue siendo el único, y habrá reinicio.
-2. La regla de cuándo entran los cambios del motor. Recomendación: por clases. Los arreglos de
-   defectos, cuando estén listos y con su nota; lo que cambia cuánto vale un atributo o una orden,
-   solo en el cambio de temporada y avisado antes; y mientras el mundo sea de pruebas, todo entra
-   cuando esté, con su nota.
-3. Si E5 puede pedir al motor que guarde algo más, solo observando, sin cambiar ninguna carrera ni
-   subir la versión, como hizo E2 con sus tres ganchos. Recomendación: sí, solo si los mapas
-   demuestran que lo guardado no basta para decir el porqué, y en un PR aparte.
-4. Qué quiere decir «verificable». Recomendación: que cada frase de la explicación apunte a un
-   momento guardado que el jugador puede ver en `Watch` o en el acta; sin sellos criptográficos y sin
-   darle la entrada de la etapa.
+1. **El mundo de hoy es de pruebas.** La pregunta era si hay ya más jugadores que él y si sigue
+   previsto reiniciar el mundo antes de abrir, con la hipótesis «sigues siendo el único, y habrá
+   reinicio». El dueño aceptó seguir con la hipótesis; **no afirmó el hecho con sus palabras**. Se
+   diseña con ella, la regla tiene dos tiempos (el mundo de pruebas de hoy y el mundo abierto de
+   después del reinicio) y el documento final la deja como decisión del dueño con su valor por
+   defecto, diciendo qué cambia si ya hay más jugadores o si no hay reinicio.
+2. **La regla de cuándo entran los cambios del motor es por clases.** Lo aceptado, textual de la
+   pregunta: «Los arreglos de defectos entran cuando estén listos, con su nota. Lo que cambia cuánto
+   vale un atributo o una orden entra solo en el cambio de temporada, avisado antes. Mientras el
+   mundo sea de pruebas, todo entra cuando esté, con su nota.» El diseño tiene que convertirlo en
+   clases con un criterio que un test o una persona puedan comprobar, decir quién decide la clase de
+   un cambio y qué pasa con el que no encaja en ninguna.
+3. **E5 puede pedir al motor que guarde algo más, solo observando**, sin cambiar ninguna carrera ni
+   subir la versión, como hizo E2 con sus tres ganchos, con dos condiciones: **solo si los mapas
+   demuestran que lo guardado no basta** para decir el porqué, y **en un PR aparte**.
+4. **«Verificable» quiere decir que cada frase de la explicación apunta a un momento guardado** que
+   el jugador puede ir a ver en `Watch` o en el acta. Sin sellos criptográficos y sin darle la
+   entrada de la etapa.
+
+Lo que el dueño NO ha decidido, y sigue siendo del diseño proponerlo con su valor por defecto: con
+cuánta antelación se avisa un cambio que espera al cambio de temporada, si se escriben hacia atrás
+las notas de las versiones pasadas, si una nota se anuncia con un aviso del navegador, y de qué
+etapas se da la explicación.
