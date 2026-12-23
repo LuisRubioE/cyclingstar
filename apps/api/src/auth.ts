@@ -71,7 +71,11 @@ export function disabledAuthPaths(
  * mira `ctx.path`, que es la plantilla. Solo estas, y no la lista entera, porque los ganchos corren
  * también en `auth.api.*` (`verifyPassword`, `revokeOtherSessions`), que el servidor sigue usando.
  */
-export const CLOSED_AUTH_TEMPLATES: ReadonlySet<string> = new Set(['/callback/:id'])
+export const CLOSED_AUTH_TEMPLATES: ReadonlySet<string> = new Set([
+  '/callback/:id',
+  // el enlace viejo de recuperar, cerrado por el PR 19 de E4 (docs/cuenta.md §18)
+  '/reset-password/:token',
+])
 
 /**
  * EL ENLACE DE UN CORREO, HACIA LA PÁGINA DE BOTÓN (docs/cuenta.md §5.2; D-12, I-04). Lo construye el

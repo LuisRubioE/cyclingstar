@@ -24,8 +24,8 @@ import { emailProblem } from '../domain/entryForms'
  * `You're in` a quien no lo está (mapa 05 §5, captura 22).
  *
  * El caducado o malo, y el enlace sin token, piden el correo y mandan otro con `send-verification-email`
- * sin sesión, que responde siempre lo mismo. Los enlaces viejos (`LEGACY_LINK_GRACE_DAYS`, hasta el PR 19)
- * pasan por la API y llegan con `?error=…` o, confirmados, sin nada y con la sesión puesta.
+ * sin sesión, que responde siempre lo mismo. Los enlaces viejos, con el token en la
+ * consulta, los cerró el PR 19.
  *
  * Es una página PÚBLICA a propósito: el enlace se abre a menudo desde el móvil o desde otro navegador.
  */
@@ -49,10 +49,10 @@ const PEDIDO =
 export function VerifyEmail({ initial = {} }: { initial?: Partial<VerifyState> } = {}) {
   const location = useLocation()
   // el token se lee una vez: la barra lo pierde enseguida (`forgetLinkToken`)
-  const [link] = useState(() => readEmailLink(location.hash, location.search))
+  const [link] = useState(() => readEmailLink(location.hash))
   const { state, isPending } = useSessionState()
   const [phase, setPhase] = useState<VerifyPhase | null>(
-    initial.phase ?? (link.kind === 'token' ? 'ready' : link.kind === 'error' ? 'expired' : null),
+    initial.phase ?? (link.kind === 'token' ? 'ready' : null),
   )
   const [signedInAfter, setSignedInAfter] = useState<boolean | null>(initial.signedIn ?? null)
   const [error, setError] = useState<string | null>(initial.error ?? null)
@@ -66,7 +66,7 @@ export function VerifyEmail({ initial = {} }: { initial?: Partial<VerifyState> }
     forgetLinkToken(window.location, window.history)
   }, [])
 
-  // sin token ni error: el enlace viejo confirmado deja la sesión puesta; sin ella, el enlace está incompleto
+  // sin token: con sesión, la cuenta ya está confirmada (no se entra sin confirmar); sin ella, incompleto
   const fase: VerifyPhase | null =
     phase ?? (isPending ? null : state === 'signed-in' ? 'confirmed' : 'incomplete')
   if (fase === null) return <LoadingState label="your session" />

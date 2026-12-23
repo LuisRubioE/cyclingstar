@@ -313,7 +313,7 @@ y `docs/navegacion.md`.
 
 **Lo que E4 deja pendiente en sí mismo** (`docs/cuenta.md` §21.4 y §18):
 
-- **El PR 19**, cerrar los enlaces de correo viejos: 7 días después de desplegar el PR 8.
+- ~~**El PR 19**, cerrar los enlaces de correo viejos~~: hecho el 1 de diciembre de 2026.
 - **El canal de contacto**, aparcado por el dueño el 19 de noviembre (§11): se retoma cuando él lo pida.
 - **Comprobar qué autoridad firma los certificados** de `cyclingstar.app` antes de poner un registro
   `CAA` en el DNS (`docs/ops.md`).
@@ -321,9 +321,8 @@ y `docs/navegacion.md`.
   que hablan del correo de juego: son de W5 y están escritas en `docs/diseno/e4-cuenta/ESTADO.md`.
 
 **Estado: IMPLEMENTADO** (diseñado el 23 de noviembre de 2026 y programado el 24: los PR 1 a 9,
-11 a 14, 16 y 17 de `docs/cuenta.md` §18; el 10 y el 18 los retiró el dueño), salvo dos PR que
-esperan: el 15 (la regla del mes, tras E7) y el 19 (cerrar los enlaces viejos, 7 días después de
-desplegar el PR 8). El texto de abajo es el encargo de antes y no es verdad en buena parte: manda
+11 a 14, 16 y 17 de `docs/cuenta.md` §18; el 10 y el 18 los retiró el dueño), y el 19 (cerrar los enlaces viejos, el 1 de diciembre), salvo el PR 15, que
+espera a E7 (la regla del mes). El texto de abajo es el encargo de antes y no es verdad en buena parte: manda
 `docs/cuenta.md` (su §1 hace el inventario, y su §0.1, lo que el dueño cambió).
 
 El agujero más feo del producto, porque cuando se escribió este encargo, una contraseña perdida era

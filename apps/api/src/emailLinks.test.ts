@@ -13,7 +13,7 @@ import { createMailQueue } from './mailQueue.js'
  * no manda: lo que llega al servidor al abrir el enlace no trae el token y no cambia nada. Confirmar es
  * pulsar, que manda el token en el cuerpo de `POST /api/account/verify-email` y deja la sesión; recuperar
  * es `POST /api/auth/reset-password`, también con el token en el cuerpo. Y los enlaces viejos, con el token
- * en la URL, siguen valiendo `LEGACY_LINK_GRACE_DAYS` (hasta el PR 19).
+ * en la URL, valieron `LEGACY_LINK_GRACE_DAYS` y los cerró el PR 19.
  */
 const BASE = 'http://localhost:3000'
 const PASSWORD = 'contrasena-larga'
@@ -180,25 +180,21 @@ describe('los enlaces de correo, contra una base real', () => {
   })
 
   /*
-    LA GRACIA DE LOS ENLACES VIEJOS (§5.2; LEGACY_LINK_GRACE_DAYS): los que salieron antes del PR 8 llevan el
-    token en la URL de la API, y siguen valiendo hasta que el PR 19 quite su código.
+    LOS ENLACES VIEJOS, CERRADOS (§18, PR 19): valieron `LEGACY_LINK_GRACE_DAYS` tras el PR 8 con el token
+    en la URL de la API; ahora dan 404 y no confirman ni abren sesión. La confirmación de dentro sigue.
   */
-  it('el enlace viejo de recuperar sigue llevando a /reset-password?token=', async () => {
+  it('el enlace viejo de recuperar da 404', async () => {
     await post('/api/auth/request-password-reset', { email: CORREO, redirectTo: '/reset-password' })
     const token = tokenDe(enlaceDe((await salidos())[0]))
     const res = await get(`/api/auth/reset-password/${token}?callbackURL=%2Freset-password`)
-    expect(res.statusCode).toBe(302)
-    const destino = new URL(res.headers.location as string, BASE)
-    expect(destino.pathname).toBe('/reset-password')
-    expect(destino.searchParams.get('token')).toBe(token)
+    expect(res.statusCode).toBe(404)
   })
 
-  it('el enlace viejo de confirmar sigue confirmando y abriendo sesión', async () => {
+  it('el enlace viejo de confirmar da 404, no confirma ni abre sesión', async () => {
     const token = tokenDe(await cuentaPorConfirmar('vieja@example.com'))
     const res = await get(`/api/auth/verify-email?token=${token}&callbackURL=%2Fverify-email`)
-    expect(res.statusCode).toBe(302)
-    expect(res.headers.location).toBe('/verify-email')
-    expect(cookiesDe(res)).toContain('session_token')
-    expect(await confirmado('vieja@example.com')).toBe(true)
+    expect(res.statusCode).toBe(404)
+    expect(cookiesDe(res)).not.toContain('session_token')
+    expect(await confirmado('vieja@example.com')).toBe(false)
   })
 })

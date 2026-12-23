@@ -40,9 +40,9 @@ describe('la página de botón de recuperar (§5.2; PR 8)', () => {
     expect(html).not.toContain(TOKEN)
   })
 
-  /* La gracia de los enlaces viejos (LEGACY_LINK_GRACE_DAYS, hasta el PR 19). */
-  it('el enlace viejo, que la API trae con ?token=, también vale', () => {
-    expect(campo(pinta(`?token=${TOKEN}`), 'reset-password')).toContain('New password')
+  /* Los enlaces viejos, con el token en la consulta, los cerró el PR 19. */
+  it('el enlace viejo, con ?token=, ya no da el formulario', () => {
+    expect(pinta(`?token=${TOKEN}`)).not.toContain('New password')
   })
 
   it('lo que falta, en su campo; lo que dice el servidor, en role="alert"', () => {
@@ -57,7 +57,7 @@ describe('la página de botón de recuperar (§5.2; PR 8)', () => {
   })
 
   it('caducado o usado: el texto de authErrorText, Log in y Ask for a new link', () => {
-    for (const html of [pinta('', { phase: 'expired' }), pinta('?error=INVALID_TOKEN')]) {
+    for (const html of [pinta('', { phase: 'expired' })]) {
       expect(respuestas(html)).toBe(1)
       expect(html).toMatch(
         /<p role="alert"[^>]*>This link has expired or has already been used\.<\/p>/,
