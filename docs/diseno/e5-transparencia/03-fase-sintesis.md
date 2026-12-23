@@ -33,7 +33,7 @@ juicios (`juicios/*.md` y `juicios/*.json`). Escribe cuatro ficheros:
    cómo se cumple «ir a verlo» sin acta y sin URL de momento; lo que se le pide al motor y el diseño
    sin ello; las clases de la regla y su criterio; qué es «entrar»; los dos tiempos y el hecho que
    los separa; la antelación; el orden del plan…), y las decisiones del dueño `DD-nn` con su valor
-   por defecto. Las del 23 de diciembre (`00-encargo.md` §9.1) van al principio como `D-00a` en
+   por defecto. Las del 23 de diciembre (`00-encargo.md` §9) van al principio como `D-00a` en
    adelante y mandan sobre todo lo demás. El redactor NO reabre estas decisiones.
 4. `borrador/00-esqueleto.md`: la lista completa de secciones de `docs/transparencia.md`, en el orden
    final, con numeración `§N`, y para cada una: título, fichero `borrador/NN-<nombre>.md`, tamaño

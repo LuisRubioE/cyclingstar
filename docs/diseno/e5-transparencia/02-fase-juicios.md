@@ -1,6 +1,6 @@
 # E5 · Fase 3: instrucciones comunes a los dos jueces
 
-Lee antes `00-encargo.md` entero (con su §9.1, lo que el dueño ya decidió), `01-fase-propuestas.md`,
+Lee antes `00-encargo.md` entero (con su §9, lo que el dueño ya decidió), `01-fase-propuestas.md`,
 los tres mapas de `mapas/` con el anexo `mapas/00-versiones-git.md`, y las **dos propuestas** de
 `propuestas/` enteras (`jugador.md` e `incremental.md`). Modelo de formato y densidad:
 `docs/diseno/e4-cuenta/juicios/` (un `.md`, su `.json` y `veredicto.json`; míralos por encima, no
@@ -25,10 +25,10 @@ Cada juez tiene un foco distinto y escribe dos ficheros: `juicios/<foco>.md` (12
   cambio de contrato en dos despliegues, el coste de cada PR, y si cada paso deja producción
   desplegable.
 - **`cobertura`**: la cobertura del encargo, la fidelidad al dueño y lo que lee el jugador. Los
-  cuatro puntos de `00-encargo.md` §1, sus §2 y §3 (cada pregunta, contestada o no), y las cuatro
-  decisiones de §9.1: ninguna propuesta puede mandar una nota por correo, dar la entrada de la etapa,
-  poner un sello criptográfico, meter el gancho del motor en el mismo PR que lo demás, ni olvidar los
-  dos tiempos de la regla. Los `[DUEÑO n]` y `[DOC n]` del mapa 03, uno a uno. Las fronteras con el
+  cuatro puntos de `00-encargo.md` §1, sus §2 y §3 (cada pregunta, contestada o no), y las cinco
+  decisiones de §9: ninguna propuesta puede mandar una nota por correo, dar la entrada de la etapa,
+  poner un sello criptográfico, meter el gancho del motor o el enlace de `Watch` en el mismo PR que
+  lo demás, pedirle a `Watch` algo más que ese enlace, ni olvidar los dos tiempos de la regla. Los `[DUEÑO n]` y `[DOC n]` del mapa 03, uno a uno. Las fronteras con el
   motor, la táctica, E2, E3, E4, E6, E7, E9 y E10. Que nada destripe. Las decisiones que una
   propuesta toma sin decirlo y son del dueño. Y los textos: la nota de ejemplo de la v91, la
   explicación y las pantallas, leídas como las leería un jugador en un teléfono de 360 px que no

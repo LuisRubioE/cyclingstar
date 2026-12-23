@@ -1,6 +1,6 @@
 # E5 · Fase 2: instrucciones comunes a las dos propuestas
 
-Lee antes `00-encargo.md` entero (con su §9.1, lo que el dueño ya decidió y que manda sobre todo lo
+Lee antes `00-encargo.md` entero (con su §9, lo que el dueño ya decidió y que manda sobre todo lo
 demás), los **tres mapas** de `mapas/` enteros (01 el motor, el replay y las versiones; 02 lo que se
 cuenta hoy, de dato a pantalla; 03 el corpus del dueño y de los documentos) y el anexo
 `mapas/00-versiones-git.md`. Los mapas son la base de hechos: **no repitas su lectura del código
@@ -32,7 +32,8 @@ secciones de abajo.
 
 ## Lo que el dueño ya decidió y los mapas han cambiado, y que ninguna propuesta puede pasar por alto
 
-**Lo que el dueño ya decidió** (`00-encargo.md` §9.1; manda sobre todo lo demás):
+**Lo que el dueño ya decidió** (`00-encargo.md` §9; manda sobre todo lo demás; la quinta decisión,
+la del enlace de `Watch`, está en el punto 5):
 
 1. **El mundo de hoy se trata como mundo de pruebas.** Es una hipótesis que el dueño aceptó, no un
    hecho que haya afirmado: la regla tiene dos tiempos, y qué hecho marca el paso de uno a otro es
@@ -50,9 +51,10 @@ secciones de abajo.
 
 5. **Hoy no hay adónde mandar al jugador a «verlo»** (mapa 02 §4). Desde W4 `Report` es la tabla del
    resultado, sin una frase; la radio no la sirve ninguna ruta; ninguna URL abre `Watch` en un km, en
-   un segundo ni en otra temporada, y no se ha encontrado un modo que siga a un corredor. Cada
-   propuesta dice cómo se cumple el punto 4: qué enseña en la propia explicación, qué le pide a E2
-   (la frontera de `00-encargo.md` §5) y qué queda si E2 no lo da.
+   un segundo ni en otra temporada, y no se ha encontrado un modo que siga a un corredor. **El dueño
+   ya contestó** (`00-encargo.md` §9.2): E5 puede pedirle a `Watch` un enlace que abra la etapa en un
+   km concreto, y solo eso, en un PR aparte. Cada propuesta dice qué forma tiene ese enlace y cómo
+   obedece al velo, y qué enseña la propia explicación mientras ese PR no esté.
 6. **Mientras la versión no suba, la etapa guardada se puede volver a correr y da lo mismo** (mapa 01
    §4: medido, 8 de 8, en 1,4 a 4,9 s de JavaScript síncrono; por eso salió de la ruta del jugador).
    Deja de valer con la primera subida de versión. Lo que se quiera sacar volviendo a correr se saca
