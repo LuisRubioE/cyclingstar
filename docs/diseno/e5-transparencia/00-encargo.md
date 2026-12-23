@@ -370,7 +370,8 @@ etapas se da la explicación.
 Al enseñarle los mapas 01 y 02, el orquestador le preguntó, textual: «¿Puede E5 pedirle a `Watch` un
 enlace que abra la etapa en un km concreto, en un PR aparte? Recomiendo que sí. Sin él, la
 explicación solo podría decir «abre la etapa y busca el km 143».» **El dueño contestó, textual:
-«Ok».** Queda así, con el mismo rango que las cuatro de §9.1:
+«Ok», y lo confirmó después: «Era un si al enlace.»** Queda así, con el mismo rango que las
+cuatro de §9.1:
 
 5. **E5 puede pedirle a `Watch` un enlace que abra una etapa en un km concreto.** Es lo único que E5
    le pide a `Watch`: ni otro modo, ni otra pantalla, ni un cambio en lo que se graba. Va **en un PR

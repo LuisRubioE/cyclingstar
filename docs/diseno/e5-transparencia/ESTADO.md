@@ -105,6 +105,16 @@ main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde enton
   fichero pronto y lo va guardando, y sus instrucciones dicen que, si el fichero ya existe al
   empezar, es de un intento suyo anterior y se continúa desde él. Cada fase es un flujo que se puede
   relanzar desde el agente que se cortó.
+- **El dueño pidió no parar entre fases** (23 de diciembre, textual: «Cuando acabe eso sigue con lo
+  siguiente, no pares por favor hasta llegar al límite»). Las fases se encadenan sin preguntarle, con
+  los valores por defecto, y lo que sea decisión suya queda escrito en el documento final.
+- **Menos paradas del orquestador, para gastar menos**: cada vez que el orquestador retoma la sesión
+  relee todo su contexto, así que las fases 2 y 3 van en un solo flujo (dos propuestas y dos jueces),
+  la 4 en otro (arquitecto y redactor) y las 5 y 6 en otro (dos refutadores, corrector y auditor). El
+  orquestador revisa, da formato y sube a la rama entre flujo y flujo.
+- **Los agentes escriben una vez y corrigen en el sitio.** El mapa 02 reescribió su borrador entero
+  más de diez veces, que es un tercio de lo que gastó. Desde las propuestas, las instrucciones lo
+  prohíben.
 - **Los commits terminan con los dos trailers tal como los da la sesión**, que es lo que pide el
   dueño. Fuera de esos trailers, ningún commit ni PR nombra un modelo.
 - **El PR del diseño se abre en borrador al ensamblar**, como en E4. Hasta entonces, cada fase se
