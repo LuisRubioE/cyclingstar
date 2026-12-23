@@ -1,8 +1,10 @@
 # E5 · Estado del proceso de diseño
 
-Estado: **fase 0 hecha y fase 1 (los tres mapas) en marcha**, el 23 de diciembre de 2026. El dueño
-contestó las cuatro preguntas de la fase 0 con «Usar recomendaciones» (`00-encargo.md` §9.1), así que
-la fase 2 se lanza en cuanto acaben los mapas.
+Estado: **fase 1 casi hecha**, el 23 de diciembre de 2026 por la noche. Los mapas 01 y 02 están
+escritos y revisados; el mapa 03 (el corpus) está en marcha en su segundo intento, porque el primero
+se cortó a los cinco minutos por el límite de uso de la cuenta. El dueño contestó las cuatro
+preguntas de la fase 0 con «Usar recomendaciones» (`00-encargo.md` §9.1), así que la fase 2 se lanza
+en cuanto acabe el mapa 03 y se revise.
 
 Empezado el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»: E2 en producción y
 encendido, E3 implementado, E4 implementado salvo su PR 15, y el motor v91). El documento final será
@@ -15,18 +17,16 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
   agentes, con el encargo resumido en cuatro puntos y el inventario de lo que el código de hoy
   desmiente del encargo (§2). Lo principal:
   - `checkReplay` solo compara dos números de versión, no hay ningún sello en `stage_snapshots` y el
-    snapshot no se le puede dar a un jugador, así que «verificable» no puede apoyarse en volver a
-    correr la etapa (§2.1).
+    snapshot no se le puede dar a un jugador, así que «verificable» no puede apoyarse en entregar la
+    entrada de la etapa (§2.1).
   - «Por qué perdí» ya existe a trozos en cuatro sitios (`Your last race`, el parte del corredor con
-    el km del descuelgue y de la pájara, la línea temporal y el acta). Lo que falta es el cruce de la
-    orden con lo hecho y su porqué, R23.6 de la táctica, que nadie hizo y que E2 dejó a E5 (§2.2 y
-    §2.3).
-  - De una versión, el jugador solo ve `Engine version 91` en la portada. No hay ninguna nota ni
-    ningún canal para ella, y las condiciones no dicen que el motor cambia (§2.3).
-  - Hoy un cambio del motor entra al fusionar su PR. Los dos precedentes de entrada cuidada son de la
-    v87 (§2.3, punto 4).
+    el km del descuelgue y de la pájara, la línea temporal y los sucesos congelados). Lo que falta es
+    el cruce de la orden con lo hecho y su porqué, R23.6 de la táctica, que nadie hizo y que E2 dejó
+    a E5 (§2.2 y §2.3).
+  - No hay ninguna nota de versión ni ningún canal para ella, y las condiciones no dicen que el motor
+    cambia (§2.3).
   - Producción, por `GET /health`: motor v91, día de juego 329, un día de juego cada 6 horas, y el
-    primer cambio de temporada con E2 encendido, hacia el 1 de enero de 2027 (§2.5).
+    primer cambio de temporada con E2 encendido, el 1 de enero de 2027 a las 07:18:31 UTC (§2.5).
 - `00-fase-mapas.md`, las instrucciones de los tres cartógrafos.
 - **Las respuestas del dueño** (23 de diciembre): «Usar recomendaciones» a las cuatro preguntas. El
   mundo de hoy se trata como mundo de pruebas, la regla de entrada es por clases, E5 puede pedir al
@@ -37,22 +37,57 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
   entraron en `main` en 63 veces entre el 30 de julio y el 2 de octubre de 2026, y desde la v91 (el
   2 de octubre a las 19:05 UTC, unas doce horas después de nacer el mundo de hoy) no ha habido
   ninguna subida en 81 días, aunque diez commits tocan `packages/engine/src`.
+- **Fase 1, mapas 01 y 02** (23 de diciembre): `mapas/01-motor-y-replay.md` y
+  `mapas/02-lo-que-se-cuenta.md`, 338 líneas cada uno. El orquestador los revisó: unas cincuenta
+  citas abiertas contra el código, una comprobación mecánica de fichero y línea, las cuentas del
+  calendario vueltas a correr y el guion de identidad del motor leído. En lo comprobado no apareció
+  ningún error. Lo que cambian:
+  - Mientras la versión no suba, el motor de hoy repite entera la etapa guardada (medido, 8 de 8), y
+    los diez commits que tocaron el motor desde la v91 no cambiaron ninguna carrera (medido, 24 de
+    24). Eso deja de valer en la primera subida de versión (mapa 01 §4 y §5).
+  - Lo que decide la etapa de un corredor no sale del bucle: sus piernas del día, su apetito de
+    atacar, el dado de la aduana. De 54 plantillas de suceso solo nueve llevan una causa, casi todas
+    de equipo (mapa 01 §2 y §3).
+  - El motor no lee la palanca `chasePolicy` ni dos de las seis formas de la cita, y la pantalla de
+    órdenes las ofrece con su texto de efecto (mapa 01 §1; mapa 02 §2).
+  - `How the stage unfolded` contradice a la etapa guardada en cuatro de las seis etapas congeladas,
+    y al 58 % de los que llegan `What happened to you` les diría que rodaron en el pelotón (mapa 02
+    §1).
+  - Desde W4 `Report` es solo la tabla del resultado, la radio no se sirve y ninguna URL abre `Watch`
+    en un km: hoy no hay adónde mandar al jugador a «verlo» (mapa 02 §4). Toca a la cuarta respuesta
+    del dueño, y el brief lo dice en su §9.1.
+  - Ninguna ruta de jugador dice con qué versión se corrió una etapa, y `Engine version` solo lo ve
+    quien no ha entrado (mapa 02 §8).
+  - El cambio de temporada cae en un hueco de 64 días de juego sin carreras, 16 reales, y ninguna
+    carrera cruza (mapa 01 §7).
+- **El brief, corregido con los mapas**: trece afirmaciones de su §2 (`00-encargo.md` §2.7).
 - El entorno: un clon de `8e2eb4e` en `<scratchpad>/repo`, con `pnpm install --frozen-lockfile` y
   `pnpm exec tsc -b` hechos, y un test del motor en verde.
 
 ## Lo que queda
 
-1. **Fase 1**: los tres mapas, uno a la vez (`mapas/01-motor-y-replay.md`,
-   `02-lo-que-se-cuenta.md` y `03-corpus.md`).
-2. **Fase 2**: dos propuestas independientes. Las lentes previstas: `jugador` (parte de lo que el
-   jugador lee, entiende y puede comprobar) e `incremental` (parte de lo ya guardado y del menor
-   cambio de código).
+1. **Fase 1**: acabar y revisar `mapas/03-corpus.md`.
+2. **Fase 2**: dos propuestas independientes. Las lentes: `jugador` (parte de lo que el jugador lee,
+   entiende y puede comprobar) e `incremental` (parte de lo ya guardado y del menor cambio de
+   código). Sus instrucciones están en `01-fase-propuestas.md`.
 3. **Fase 3**: dos jueces (el motor y el coste; la cobertura y la fidelidad al dueño).
 4. **Fase 4**: la síntesis, con un arquitecto (veredicto, glosario, decisiones `D-nn` y esqueleto) y
    un redactor.
 5. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
    un corrector y un auditor.
 6. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
+
+## El coste, medido
+
+| Agente                  | Tokens  | Llamadas a herramientas | Minutos |
+| ----------------------- | ------- | ----------------------- | ------- |
+| mapa 01                 | 335.075 | 460                     | 102     |
+| mapa 02                 | 341.702 | 376                     | 63      |
+| mapa 03, primer intento | 144.362 | 47                      | 5       |
+
+El primer intento del mapa 03 se perdió: la cuenta llegó a su límite de uso de cinco horas a las
+19:21 UTC y el límite se levantó a las 20:50 UTC. En una ventana de cinco horas caben la fase 0 y dos
+agentes y medio. Quedan once agentes.
 
 ## Decisiones del proceso
 
@@ -65,11 +100,14 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
   `claude/charming-mendel-7mr051`, que es el nombre de rama que la sesión asignó. `HIS` no se toca.
 - **El clon empezó superficial y se completó el 23 de diciembre** (`git fetch --unshallow origin
 main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde entonces hay historia de
-  git. Los mapas se lanzaron antes y sus instrucciones decían que no la había: `00-encargo.md` §8 lo
-  corrige, y el anexo `mapas/00-versiones-git.md` da las fechas que el mapa 03 no pudo sacar.
+  git, y los mapas 01 y 02 ya la usaron.
+- **Un corte por el límite de uso no debe perder trabajo.** Desde el mapa 03, cada agente crea su
+  fichero pronto y lo va guardando, y sus instrucciones dicen que, si el fichero ya existe al
+  empezar, es de un intento suyo anterior y se continúa desde él. Cada fase es un flujo que se puede
+  relanzar desde el agente que se cortó.
 - **Los commits terminan con los dos trailers tal como los da la sesión**, que es lo que pide el
   dueño. Fuera de esos trailers, ningún commit ni PR nombra un modelo.
 - **El PR del diseño se abre en borrador al ensamblar**, como en E4. Hasta entonces, cada fase se
   empuja a la rama.
-- **Las fases que no dependen de las respuestas del dueño no esperan**: los mapas se lanzan a la vez
-  que se le pregunta. Las propuestas sí esperan.
+- **Las fases que no dependen de las respuestas del dueño no esperan**: los mapas se lanzaron a la
+  vez que se le preguntaba. Las propuestas sí esperaron.
