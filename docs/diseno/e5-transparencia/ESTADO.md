@@ -1,9 +1,10 @@
 # E5 · Estado del proceso de diseño
 
-Estado: **fase 1 hecha, fases 2 y 3 en marcha**, el 24 de diciembre de 2026. Los tres mapas están
-escritos y revisados, y el brief está corregido con ellos. Las dos propuestas y los dos jueces corren
-en un solo flujo, un agente a la vez. El dueño contestó las cuatro preguntas de la fase 0 con «Usar
-recomendaciones» y una quinta con un sí (`00-encargo.md` §9), y pidió no parar entre fases.
+Estado: **fase 2 a medias**, el 24 de diciembre de 2026 por la tarde. Los tres mapas están escritos y
+revisados y el brief está corregido con ellos. La propuesta `jugador` está escrita. A la
+`incremental` la cortó el límite de cinco horas a los trece minutos, y vuelve a correr desde las
+18:25 UTC con los dos jueces detrás, uno a la vez. El dueño contestó las cuatro preguntas de la fase 0
+con «Usar recomendaciones» y una quinta con un sí (`00-encargo.md` §9), y pidió no parar entre fases.
 
 Empezado el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»: E2 en producción y
 encendido, E3 implementado, E4 implementado salvo su PR 15, y el motor v91). El documento final será
@@ -81,12 +82,22 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
   cosas más con el 03 (`00-encargo.md` §2.7).
 - **Las instrucciones de las propuestas, completas**: `01-fase-propuestas.md` lleva ya los 28 hechos
   que salen de las respuestas del dueño y de los tres mapas.
+- **Fase 2, la propuesta `jugador`** (24 de diciembre): `propuestas/jugador.md`, 499 líneas y un plan
+  de diez PR. Su idea: el jugador que pierde tiene tres preguntas y cada pieza contesta una. Dónde se
+  le fue la etapa lo contesta un `Debrief` que sale del hueco de su corredor con el ganador en cada
+  km, leído de la línea guardada y no de los sucesos. Si sirvieron sus órdenes lo contesta un cruce
+  de las once columnas con cinco veredictos. Y si ha cambiado algo, las `Engine notes`, atadas a lo
+  que el jugador nota y no a que suba la versión. Al motor le pide, en su PR aparte, las piernas del
+  día y qué pasó en la cita. Todavía no la ha revisado ningún juez.
+- **Una corrección más al mapa 03**, que encontró esa propuesta y comprobó el orquestador: el dueño
+  sí contestó a la pregunta que le dejaba la v91, y la respuesta está en el código desde el 2 de
+  octubre (`apps/web/src/domain/raceOrdersDraft.ts` l. 84 a 100).
 - El entorno: un clon de `8e2eb4e` en `<scratchpad>/repo`, con `pnpm install --frozen-lockfile` y
   `pnpm exec tsc -b` hechos, y un test del motor en verde.
 
 ## Lo que queda
 
-1. **Fase 2**: dos propuestas independientes. Las lentes: `jugador` (parte de lo que el jugador lee,
+1. **Fase 2**: falta la propuesta `incremental` (la `jugador` ya está). Las lentes: `jugador` (parte de lo que el jugador lee,
    entiende y puede comprobar) e `incremental` (parte de lo ya guardado y del menor cambio de
    código). Sus instrucciones están en `01-fase-propuestas.md`.
 2. **Fase 3**: dos jueces (el motor y el coste; la cobertura y la fidelidad al dueño).
@@ -98,18 +109,28 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
 
 ## El coste, medido
 
-| Agente                   | Tokens  | Llamadas a herramientas | Minutos |
-| ------------------------ | ------- | ----------------------- | ------- |
-| mapa 01                  | 335.075 | 460                     | 102     |
-| mapa 02                  | 341.702 | 376                     | 63      |
-| mapa 03, primer intento  | 144.362 | 47                      | 5       |
-| mapa 03, segundo intento | 329.187 | 182                     | 38      |
+| Agente                                                | Tokens  | Llamadas a herramientas | Minutos |
+| ----------------------------------------------------- | ------- | ----------------------- | ------- |
+| mapa 01                                               | 335.075 | 460                     | 102     |
+| mapa 02                                               | 341.702 | 376                     | 63      |
+| mapa 03, primer intento                               | 144.362 | 47                      | 5       |
+| mapa 03, segundo intento                              | 329.187 | 182                     | 38      |
+| propuesta `jugador`, y 13 minutos de la `incremental` | 581.511 | 264                     | 79      |
 
 El primer intento del mapa 03 se perdió: la cuenta llegó a su límite de uso de cinco horas a las
 19:21 UTC del 23 de diciembre y el límite se levantó a las 20:50 UTC. Al segundo intento lo cortó
 otro límite, el de uso del modelo, a las 21:50 UTC, cuarenta minutos después de abrirse la ventana
 nueva; ese se repuso a las 12:00 UTC del 24. Esta vez no se perdió nada, porque el fichero ya estaba
-entero. Quedan diez agentes.
+entero. La ventana de las 13:00 a las 18:00 UTC del 24 se agotó a las 14:29 UTC, con una propuesta
+entera y trece minutos de la otra. Quedan nueve agentes.
+
+**Lo que de verdad gasta**, medido en la transcripción de la propuesta `jugador`: 220 llamadas al
+modelo, y en cada una se relee todo el contexto. Fueron 50 millones de tokens releídos, 0,9 millones
+escritos y 0,39 millones de salida. La columna Tokens de la tabla es la cifra que da el flujo y se
+queda muy corta. Un agente empieza con unos 64 mil tokens de sistema, y leer el brief, las
+instrucciones y los mapas le sumaba otros 125 mil antes de hacer nada. De ahí salen dos cambios: las
+copias de lectura sin el relleno de las tablas y pedir a los agentes que agrupen sus comandos. A este
+ritmo cabe más o menos un agente y medio por ventana de cinco horas.
 
 ## Decisiones del proceso
 
@@ -140,6 +161,13 @@ main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde enton
 - **Los agentes escriben una vez y corrigen en el sitio.** El mapa 02 reescribió su borrador entero
   más de diez veces, que es un tercio de lo que gastó. Desde las propuestas, las instrucciones lo
   prohíben.
+- **Los agentes leen copias sin relleno.** El formateador alinea las tablas con espacios y eso dobla
+  el tamaño de los mapas (los documentos del diseño pasan de 533 KB a 330 KB sin él).
+  `<scratchpad>/orquestador/compacta.py` deja en `<scratchpad>/lectura/` una copia de cada documento
+  con el mismo texto y las mismas líneas; los agentes leen de ahí y escriben en el repositorio. Las
+  propuestas van en otra carpeta, para que un proponente no tropiece con la otra.
+- **Los jueces no leen los tres mapas enteros**: cada uno lee entero el de su foco y el resumen de
+  los demás, y va a la sección concreta cuando comprueba una afirmación.
 - **Los commits terminan con los dos trailers tal como los da la sesión**, que es lo que pide el
   dueño. Fuera de esos trailers, ningún commit ni PR nombra un modelo.
 - **El PR del diseño se abre en borrador al ensamblar**, como en E4. Hasta entonces, cada fase se
