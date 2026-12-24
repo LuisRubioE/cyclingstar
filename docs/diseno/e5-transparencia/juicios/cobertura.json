@@ -1,0 +1,485 @@
+{
+  "foco": "cobertura",
+  "ganadora": "jugador",
+  "puntuaciones": [
+    {
+      "propuesta": "jugador",
+      "cobertura": 8,
+      "coherencia": 6,
+      "verdad": 6,
+      "experiencia": 7,
+      "coste": 5,
+      "justificacion": "Contesta enteras tres de las cuatro cosas del punto 2 del encargo (qué ordenó, qué hizo su corredor y dónde se decidió; el porqué queda para el gancho) y el «desde qué día de juego» del punto 1 con un hecho del mundo. Su regla de posición clasifica a los 766 sin resto y su recibo es el único que traduce el km al de la cabeza, que es el que Watch entiende. Pierde en coherencia por la columna orders_from, levantada sobre una premisa falsa, por la tarjeta de las cimas y por un L1 que no admite dos cambios en una versión. Pierde en verdad porque cuatro filas del cruce afirman más que su dato. Y es la cara: una migración, el tick, un tipo de aviso, un job que lee producción y nueve tarjetas que releer en cada subida."
+    },
+    {
+      "propuesta": "incremental",
+      "cobertura": 6,
+      "coherencia": 6,
+      "verdad": 7,
+      "experiencia": 5,
+      "coste": 7,
+      "justificacion": "Es la más prudente y la más barata: ninguna frase dice que una orden se cumplió, cero migraciones, y ve lo que la otra no vio (la forma del snapshot, la pájara que llega después de la decisión en 48 casos de 56, la crono con sus controles). Deja a medias dos peticiones literales del encargo: el «desde» es una fecha tecleada por quien fusiona, y «qué hizo su corredor» se queda en lo que cae a 3 km de la decisión, menos de lo que la ficha enseña hoy (48 de 390 corredores conservan algún suceso propio, medido). Su «anunciado antes» es un Notice de portada visto por aparato, no nombra el origen y el destino de ninguna etapa y llama Stage report a su página con un Report ya en el juego. La foto en cifras no se lee a 360 px."
+    }
+  ],
+  "injertos": [
+    {
+      "id": "I-cobertura-01",
+      "de": "incremental",
+      "seccion": "§4.4 y §7",
+      "que": "El origen de la orden sale de la forma del snapshot (incremental §1 y §4.4): hay clave effort si y solo si hubo hoja. Fuera la columna orders_from y la frase «left this stage untouched»; entran «These are the orders saved on your Race orders page.» y «You had no orders saved for this stage. Your team's automatic orders were used:».",
+      "porque": "Es cierto (stageRun.ts l. 217 a 226; autoOrders.ts l. 115), vale para las etapas ya corridas y quita una columna, un cambio en stageRun.ts y el texto de «antes de la 0059»."
+    },
+    {
+      "id": "I-cobertura-02",
+      "de": "incremental",
+      "seccion": "§3.2, §3.4 y §3.6",
+      "que": "Varias entradas por versión y la clase silent (incremental §3.2): L1 pasa de «exactamente una» a «al menos una entrada live». La v91 se publica como las dos notas de incremental §3.6, cada una con su título y su canDo («Nothing to change in your orders.» en la del puente), y bajo la segunda, el bloque Your saved orders de jugador.",
+      "porque": "Una nota por defecto se entiende sola y el título de jugador nombra uno de dos; la v90 y la v91 prueban que una versión trae más de un cambio (mapa 03 §3.2)."
+    },
+    {
+      "id": "I-cobertura-03",
+      "de": "incremental",
+      "seccion": "§3.4",
+      "que": "contradicts obligatorio en toda fix, con el texto de pantalla o el fichero y la línea (incremental §3.2), y la prueba de que ningún texto de nota nombra una carrera ni una etapa (incremental §3.4, prueba 2).",
+      "porque": "El primero convierte el criterio estrecho de jugador §5.1 en un campo que un test exige; la segunda deja la página y el aviso fuera del velo sin fiarlo a la disciplina."
+    },
+    {
+      "id": "I-cobertura-04",
+      "de": "incremental",
+      "seccion": "§3.4",
+      "que": "La huella del fuente del motor (incremental §3.4, prueba 3) para el cambio que no sube la versión, si el juez de coste acepta su precio.",
+      "porque": "jugador lo cierra con una declaración en el cuerpo del PR, y lo llama así; incremental cuenta 5 entradas de ese tipo en 81 días (§13, riesgo 3)."
+    },
+    {
+      "id": "I-cobertura-05",
+      "de": "incremental",
+      "seccion": "§4.4",
+      "que": "Los estados prudentes del cruce (incremental §4.4). En When I go: «A move started at km {k}, inside your window, and the stage log does not name you. Who was drawn to start it is not saved.» y «No move started within 2 km of km {c}. \"When I go\" does not start a move by itself.» En Effort: «Your sheet said {Normal}. \"Win the stage\" raised it to All-in.», y ningún Happened por cerillos.",
+      "porque": "No dicen más que su dato (47 de 183 saltadores no salen nombrados en su attack_go, medido), y la segunda enseña la regla que más confunde de la cita."
+    },
+    {
+      "id": "I-cobertura-06",
+      "de": "incremental",
+      "seccion": "§4.3",
+      "que": "«went clear» en vez de «attacked» para winner_went (incremental, D3), y la pájara dicha con su orden respecto al punto de giro: «You ran empty at km {k}, {d} km after it.» (incremental, A5 y A6).",
+      "porque": "Un move a un grupo de ataque no es un ataque (incremental §4.3); y la pájara cae después de la decisión en 48 de 56 casos (incremental §4.2, reproducido con medir.mjs): suelta en una lista se lee como la causa."
+    },
+    {
+      "id": "I-cobertura-07",
+      "de": "incremental",
+      "seccion": "§4.7",
+      "que": "La crono con sus controles (incremental, X3): «Time trial. At km {c1} you were {t1} behind {winner}'s time; at km {c2}, {t2}; at the finish, {t}. You lost the most between km {a} and km {b}: {t3}.», y «In a time trial the engine does not read your orders.» en el sitio del cruce.",
+      "porque": "El dato existe (medir.out: controles y kmClockDs) y timetrial.ts no nombra orders; jugador se queda en tiempo y puesto."
+    },
+    {
+      "id": "I-cobertura-08",
+      "de": "incremental",
+      "seccion": "§4.4, tarjetas de regla",
+      "que": "Las reglas en prosa y en términos de juego, una entrada por palanca que se abre con (i) en su fila (incremental §3.7 y §9.1), en lugar de los multiplicadores de R1, R3, R7 y R8; cada entrada dice desde qué versión vale (incremental §6, punto 3). Antes hay que corregir base-banners y base-effort.",
+      "porque": "Quien ve estrellas no puede usar «Sprint 70»; y con la versión en la entrada, una etapa vieja no recibe una regla posterior como suya."
+    },
+    {
+      "id": "I-cobertura-09",
+      "de": "incremental",
+      "seccion": "§6 y §9.1",
+      "que": "«Changed since this stage: {title}» en la fila de la palanca que una nota posterior toca (incremental §6, punto 1), y «Show all 11 orders», con las filas que tienen algo que decir primero (incremental §9.1).",
+      "porque": "Le dice cuál de sus órdenes correría hoy distinto, que es más que «The engine has changed 2 times since.»; y once filas seguidas no caben en un teléfono."
+    },
+    {
+      "id": "I-cobertura-10",
+      "de": "incremental",
+      "seccion": "§15, D-2, y todas las plantillas",
+      "que": "La segunda persona (incremental §4.3 entero): «You were in {winner}'s group until km {km}.»",
+      "porque": "Así habla hoy el panel (apps/web/src/components/LastRaceReport.tsx l. 125); jugador mezcla «Your orders, checked» con «He»; y el modelo admite gender F (packages/shared/src/rider.ts l. 159), aunque hoy la web cree siempre M (apps/web/src/pages/CreateRider.tsx l. 92)."
+    },
+    {
+      "id": "I-cobertura-11",
+      "de": "incremental",
+      "seccion": "§12",
+      "que": "El PR 1 de incremental: lo primero, que Your last race deje de decir lo que no sabe (la historia desde stage_win, fuera el veredicto), con las contradicciones del mapa 02 §1 como tests que hoy fallan.",
+      "porque": "En jugador lo falso sigue en pantalla hasta el PR 7, y una explicación falsa cuesta más que ninguna ([DUEÑO 11])."
+    },
+    {
+      "id": "I-cobertura-12",
+      "de": "incremental",
+      "seccion": "§5.2 y §15",
+      "que": "Subir al dueño el arreglo que cambia lo que hace una orden (incremental, D-2), con la espera medida de cada opción; si las piernas se enseñan y cómo (D-5); y las dos alternativas al reinicio como hecho que abre el mundo (D-3).",
+      "porque": "mapa 03 §5, punto 5: qué es un defecto y quién lo decide no lo ha dicho el dueño; jugador lo cierra solo."
+    },
+    {
+      "id": "I-cobertura-13",
+      "de": "incremental",
+      "seccion": "§5.4 y §11",
+      "que": "rule.test.ts con las 26 versiones de la v66 a la v91 como tabla de casos con su clase (incremental §11), el texto a la vista de una excepción («Changed mid-season by decision of the game's owner: {reason}») y la auditoría en la propia página (incremental §6, punto 4).",
+      "porque": "El criterio de clase deja de ser prosa y pasa a ser un ejemplo que se ejecuta; y la regla se vigila también a toro pasado, no solo con el job que lee producción."
+    }
+  ],
+  "objeciones": [
+    {
+      "id": "O-cobertura-01",
+      "seccion_ganadora": "§4.4 y §7",
+      "que": "La columna orders_from y su parte de la migración sobran, y «You saved orders for this race and left this stage untouched» afirma una intención que ningún dato guarda: una fila igual a la de por defecto también se elige.",
+      "evidencia": "stageRun.ts l. 217 a 226 y autoOrders.ts l. 115; jugador.md l. 189 a 196 y 314."
+    },
+    {
+      "id": "O-cobertura-02",
+      "seccion_ganadora": "§4.4, R6 y fila contestClimbs",
+      "que": "Es falso que una cima solo la dispute el grupo de cabeza. «At the summit … only the front group contests it» sería un porqué inventado sobre su propio corredor, que es lo que el dueño caza ([DUEÑO 11]).",
+      "evidencia": "packages/engine/src/stage/simulate.ts l. 9101 a 9108."
+    },
+    {
+      "id": "O-cobertura-03",
+      "seccion_ganadora": "§4.4, fila When I go",
+      "que": "Did not happen se decide con los sucesos attack_go que le nombran, y el suceso no nombra a todos.",
+      "evidencia": "Medido (nombres.mjs): 81 sucesos, 183 saltan, 136 nombrados, nunca más de 3 por suceso: 47 saltadores sin nombrar."
+    },
+    {
+      "id": "O-cobertura-04",
+      "seccion_ganadora": "§4.4, filas Effort y del hombre",
+      "que": "Happened por haber quemado cerillos, que se queman con cualquier esfuerzo, y por seguir con su hombre hasta TARGET_LAST_KM (10): un umbral puesto a mano decide que una orden «se cumplió».",
+      "evidencia": "jugador.md l. 203, 205 y 420; ningún dato guarda si la orden actuó."
+    },
+    {
+      "id": "O-cobertura-05",
+      "seccion_ganadora": "§3.1 y §3.4, L1",
+      "que": "«Exactamente una» nota live por versión: junta los dos defectos de la v91 bajo un título que nombra uno, pide nota a la subida que nadie nota (v76, v80, contra su propia pregunta de §3.1) y obliga a que la de la v91 «vaya dentro» de la de línea base.",
+      "evidencia": "jugador.md l. 53, l. 90 y el pie de §9.2."
+    },
+    {
+      "id": "O-cobertura-06",
+      "seccion_ganadora": "§3.6",
+      "que": "La nota de la v91 lleva una unidad que el juego no enseña («6.3 units of energy burned in matches»), una frase sin cifra («far fewer kilometres up the road») y un consejo que promete («wait and strike once») lo que su tarjeta R2 niega («It is never a guarantee»). Y figures va con coma («6,3») mientras el texto va con punto: L3 no ata el texto a las cifras.",
+      "evidencia": "docs/balance.md l. 17955 a 17957; jugador.md l. 103 a 108 y 220."
+    },
+    {
+      "id": "O-cobertura-07",
+      "seccion_ganadora": "§5.1, §5.2 y §15",
+      "que": "Cierra sola lo que el dueño no ha contestado: la v72 y la v91 son fix «si el texto de pantalla ya lo prometía». Es un buen valor por defecto, pero es suyo y no está en §15. Tampoco está «de qué etapas se explica», que el encargo da por no decidido.",
+      "evidencia": "mapa 03 §5, puntos 5 y 6; 00-encargo.md §9."
+    },
+    {
+      "id": "O-cobertura-08",
+      "seccion_ganadora": "§4.4, tarjetas",
+      "que": "Publica los multiplicadores y umbrales del motor («Stage hunter 1, Free 0.45», «Sprint 70 or more», «72 %») sin llevarlo a §15, y obliga a releer nueve tarjetas en cada subida (checkedAt).",
+      "evidencia": "HowToPlay.tsx l. 24 a 26; jugador.md l. 215 a 227."
+    },
+    {
+      "id": "O-cobertura-09",
+      "seccion_ganadora": "§8, §5.3 y §9.3",
+      "que": "GET /api/engine-notes se declara safe y lleva affected «solo de etapas sin correr»: si eso se decide por la existencia del resultado, la respuesta cambia cuando corre una etapa velada (B1b); tiene que decidirlo el día del calendario. Y la línea del corte («Stages 1 to 4 were raced on engine 91, stages 5 to 21 on engine 92.») no tiene ruta en §8 y afirma con qué versión correrán etapas que no se han corrido.",
+      "evidencia": "jugador.md l. 283, 323 y 402."
+    },
+    {
+      "id": "O-cobertura-10",
+      "seccion_ganadora": "§4.6 y §9.1",
+      "que": "El recibo enseña dos km distintos en una línea («km 143.2 · Watch from km 141»). A 360 px, y sin saber qué es la cabeza de carrera, parece un error.",
+      "evidencia": "Dibujo de §9.1. El enlace puede llevar el km traducido sin pintarlo."
+    },
+    {
+      "id": "O-cobertura-11",
+      "seccion_ganadora": "§15, D-6",
+      "que": "La alternativa (que E2 añada Debrief al final de Watch) le pide a Watch más que el enlace: va contra la decisión 5 y no puede ofrecerse como una opción más.",
+      "evidencia": "00-encargo.md §9.2."
+    },
+    {
+      "id": "O-cobertura-12",
+      "seccion_ganadora": "§3.6, §3.8, §5.3 y §9.3",
+      "que": "Cita etapas sin origen ni destino en la nota, en el aviso y en la línea del corte («Race France, stages 5 and 9»), cuando sus cabeceras sí lo llevan.",
+      "evidencia": "[DUEÑO 23]; docs/visual.md l. 1167."
+    },
+    {
+      "id": "O-cobertura-13",
+      "seccion_ganadora": "§5.4 y §15, D-13",
+      "que": "El mundo pasa a open solo con el último reinicio, y no hay alternativa escrita. Si los probadores llegan antes ([DUEÑO 25]) o no hay más reinicio, la constante se queda en test y la frase de Terms que protege al jugador no rige nunca.",
+      "evidencia": "mapa 03 §4, C3: cuántos reinicios quedan no está escrito."
+    }
+  ],
+  "huecos": [
+    {
+      "id": "H-cobertura-01",
+      "que": "R22.G no se cierra: el consejo de antes de correr (raceOrdersAdvice) lo debía cerrar el informe ([DOC 10]); las dos lo dejan a la táctica y ninguna explicación dice que la pantalla de órdenes ya avisó de que una orden no podía cumplirse."
+    },
+    {
+      "id": "H-cobertura-02",
+      "que": "«Qué cambiar» se queda en reglas: ninguna lleva al jugador desde una fila del cruce a la hoja de su próxima etapa con esa palanca ([DUEÑO 18]); jugador solo lo hace desde la nota (Review orders)."
+    },
+    {
+      "id": "H-cobertura-03",
+      "que": "Para quién tiró ([DUEÑO 16]): las dos dan los km al frente (kmAlFrente) sin beneficiario, y el gancho que piden al motor (piernas y cita) tampoco lo trae."
+    },
+    {
+      "id": "H-cobertura-04",
+      "que": "El reinicio: la lista de «lo que solo se puede cambiar en el reset» ([DOC 18]) sigue sin abrir y ninguna propone qué conserva un probador."
+    },
+    {
+      "id": "H-cobertura-05",
+      "que": "Los documentos y la página que hoy mienten: SPEC.md l. 307 (el replay «se regenera bajo demanda», C8 del mapa 03) y las dos frases de How to play que el código desmiente (mapa 02 §7). E5 pone al lado un «así corre hoy» cierto y no toca ninguna de las tres."
+    },
+    {
+      "id": "H-cobertura-06",
+      "que": "El cambio del mundo ya anunciado ([DUEÑO 8]: los bots de cinco estrellas, «a 0» cuando haya humanos buenos): ninguna lo nombra, y con la regla de incremental un cambio que solo toca bots entraría a mitad de temporada."
+    },
+    {
+      "id": "H-cobertura-07",
+      "que": "Una regla falsa pasa los dos candados: las dos escriben mal quién disputa una meta. checkedAt obliga a releer y evidence nombra una línea, pero ningún test ata una frase de regla a lo que el motor hace."
+    },
+    {
+      "id": "H-cobertura-08",
+      "que": "Nadie le dice al jugador qué es «the race engine»: las dos lo usan en títulos, cabeceras («Raced on engine 91») y avisos, y How to play no nombra versiones ni cambios."
+    }
+  ],
+  "comprobaciones": [
+    {
+      "afirmacion": "C1. «El snapshot sí dice de quién era la orden, por su forma» (§1)",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "packages/db/src/stageRun.ts l. 217 a 226: sin hoja devuelve las automáticas o cuatro claves fijas, y con hoja pone siempre effort. packages/engine/src/world/autoOrders.ts l. 115: las automáticas nunca llevan effort."
+    },
+    {
+      "afirmacion": "C1. «Las tres fuentes de stageOrdersFrom no se pueden reconstruir después» (§4.4), razón de la columna orders_from",
+      "propuesta": "jugador",
+      "resultado": "falsa",
+      "evidencia": "Lo que un guardado reescribe es la tabla de hojas, no stage_snapshots.input (stageRun.ts l. 217 a 226). Con la columna, toda etapa anterior a la 0059 diría «This stage was raced before the game recorded where orders came from.»; la forma lo contesta para todas."
+    },
+    {
+      "afirmacion": "C2. El hilo por posición clasifica a los 766 que llegan: 223, 432, 45, 66 y 0 en parted (§4.2)",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "Medido: node hilo6.mjs, hilo7.mjs e hilo2.mjs sobre el clon. 766 llegadas, 0 sin clase; de los 543 que llegan detrás, 3 vuelven a rodar 1 km o más con alguien del grupo del ganador; en 31 casos el ganador pasa a un grupo shed y el corredor queda delante, así que el origen del grupo no dice quién va delante."
+    },
+    {
+      "afirmacion": "C2. El tipo de la decisión sale de quién cambia de grupo: 555 line, 25 passed, 543 dropped, 0 winner_went, 3 apart y 72 split de 1.198 (§4.2)",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "Medido: node medir.mjs reproduce la cuenta sin una línea de diferencia. Pero sobre las mismas seis etapas congeladas (decision.mjs) la regla deja 106 de 761 (14 %) en sus dos tipos de resto, 75 split y 31 apart, y la de jugador ninguno. En las muestras split guardadas (medir2.out) el corredor y el ganador ya no iban en el mismo grupo en ese km: D5 («the group you shared with {winner} split») dice más que su dato."
+    },
+    {
+      "afirmacion": "C3. R6 y la fila contestClimbs: «Only the group at the front of the race contests an intermediate sprint or a summit» (§4.4)",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "packages/engine/src/stage/simulate.ts l. 9093 a 9099: cierto para la meta volante. l. 9101 a 9108: falso para la cima, «puntúan los primeros en coronar en TODO el pelotón»."
+    },
+    {
+      "afirmacion": "C3. base-banners: «\"Points-jersey sprints\" and \"Mountain (KOM) points\" work the same way» (§3.7)",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "simulate.ts l. 9093 a 9108: no funcionan igual. La volante solo la disputa el grupo de cabeza; la cima, todo el pelotón por orden de paso. Acierta la cima y falla la volante."
+    },
+    {
+      "afirmacion": "C4. El bloque Where the stage went sustituye a What happened to you (§4.1 y §4.3, A1)",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "Medido: node ventana.mjs, cinco etapas en línea congeladas. De 390 corredores con algún suceso que les nombra, 48 conservan alguno entre km − 3 y km + 1; de 1.006 sucesos propios quedan 65. Hoy se pintan todos (packages/db/src/raceReport.ts l. 195 a 197)."
+    },
+    {
+      "afirmacion": "C5. Las cifras de la nota de la v91 (§3.6)",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "docs/balance.md l. 17924 (145 s), l. 17955 (20 etapas; 21,6) y l. 17957 (7 contra 26; 6,3): fieles. «He spends far fewer kilometres up the road» no tiene un antes en la bitácora: solo 578 km contra los 1.408 del supercombativo."
+    },
+    {
+      "afirmacion": "C5. Las cifras de las dos notas de la v91 (§3.6)",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "docs/balance.md l. 17911 (21 contra 24), l. 17924 (145 s) y l. 17957 (7 contra 26). El 24 y el 26 del supercombativo son la misma prueba antes y después del otro arreglo, y la nota dice «No other role is affected» sin explicarlo."
+    },
+    {
+      "afirmacion": "C6. La nota de la 0043 puede decir «their ceilings, were lowered to 83» (§3.6)",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "La cifra es cierta (docs/balance.md l. 17666 a 17670). Publicarla contradice apps/web/src/pages/HowToPlay.tsx l. 24 a 26 («shown in stars, never raw numbers») y apps/api/src/frontera.ts l. 1 a 18 («un número interno no cruza nunca»; ceiling es uno)."
+    },
+    {
+      "afirmacion": "C6. La tarjeta R3 puede decir «Sprint 70 or more» (§4.4)",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "Sale de la constante que cita, pero el jugador ve estrellas (HowToPlay.tsx l. 24 a 26) y no puede saber si su corredor tiene 70 de sprint."
+    },
+    {
+      "afirmacion": "C7. «El km de Watch es el de la cabeza» (§4.6)",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "apps/web/src/domain/broadcast/player.ts l. 1365 a 1373, kmSeekOf(km, headKm, lengthKm). El km de la URL de incremental (§4.6) es el del corredor: a quien no va en cabeza el enlace le deja en otro momento."
+    },
+    {
+      "afirmacion": "C8. «130 días de 364 cierran sin ninguna carrera por etapas a medias, 66 fuera del hueco; la espera más larga no la he medido» (§5.3)",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "Medido: node espera.mjs sobre SEASON_CALENDAR del motor compilado. 130 y 66. La espera hasta un día así tiene mediana de 6 días de juego, percentil 90 de 33 y máximo de 47 (11,75 días reales), dos veces: días 104 a 150 y 230 a 276. Su D-2 presenta «un día real de antelación» y calla esta espera."
+    },
+    {
+      "afirmacion": "C9. P4 y P6: «{p} % of the energy you used» (§4.3)",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "mapa 01 §1 (l. 80): el parte sigue apuntando con el depósito a 0 (hasta 52,9 unidades de más) y no apunta los cerillos de un tren. Es el reparto de lo que el parte apuntó. El aviso de jugador («These do not add up to his whole tank») tampoco es exacto: la suma puede pasarse."
+    },
+    {
+      "afirmacion": "C10. La cita se puede negar («He did not attack at his attack point») con los sucesos attack_go que le nombran (§4.4, fila When I go)",
+      "propuesta": "jugador",
+      "resultado": "falsa",
+      "evidencia": "Medido: node nombres.mjs, seis etapas congeladas. 81 sucesos attack_go, 183 corredores que saltan y 136 nombrados, nunca más de 3 por suceso; 17 sucesos nombran a menos de los que saltan. Su propio principio 2 pide un contador (parte.ataques, parte.saltos)."
+    },
+    {
+      "afirmacion": "C11. GET /health da el día de juego que L4 y engine-window.mjs necesitan (§5.4 de las dos)",
+      "propuesta": "las dos",
+      "resultado": "cierta",
+      "evidencia": "apps/api/src/routes/health.ts l. 26 a 41. GET de solo lectura a producción el 24-12-2026: gameDay 334 y engineVersion 91. La frase de incremental «el día de juego de producción solo está en su base de datos» se contradice con su propio guion."
+    },
+    {
+      "afirmacion": "C12. Tres de las siete metas del día no las lee el motor, y grupetoGiveUpKmToGo no lo lee nadie",
+      "propuesta": "las dos",
+      "resultado": "cierta",
+      "evidencia": "packages/engine/src/stage/citas.ts l. 107 a 123: metasDelDia no hace nada con grupeto, ahorrar ni servir. grep de grupetoGiveUpKmToGo en packages/engine/src: solo su definición (constants.ts l. 6054 a 6071)."
+    },
+    {
+      "afirmacion": "C13. Lo que hace Effort (R4 de jugador; base-effort de incremental)",
+      "propuesta": "las dos",
+      "resultado": "a medias",
+      "evidencia": "constants.ts l. 6054 a 6071 y simulate.ts l. 6167 a 6176 dan el cerillo de más y el 25 %. packages/engine/src/stage/teamPlan.ts l. 715 a 718 lee además aTopeBudget (1,4) y ahorrarBudget (0,7), que ninguna nombra. incremental calla también el cerillo de más."
+    },
+    {
+      "afirmacion": "C14. Los textos de pantalla y la cabecera que citan: «Conservative — saves energy and only reacts.», la pantalla propone Aggressive, y ## v91",
+      "propuesta": "las dos",
+      "resultado": "cierta",
+      "evidencia": "apps/web/src/domain/labels.ts l. 67; docs/balance.md l. 17909. Condición callada: apps/web/src/domain/raceOrdersDraft.ts l. 84 a 100 solo propone Aggressive si la mentalidad sigue en su valor por defecto."
+    },
+    {
+      "afirmacion": "C15. «In a time trial the engine does not read your orders.», y la crono tiene controles guardados (§4.5 y X3)",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "grep -c orders packages/engine/src/stage/timetrial.ts da 0. medir.out: «controles [6.6,13.3] · kmClockDs 176x20 · checkClockDs 176x2»."
+    },
+    {
+      "afirmacion": "C16. El contrato de la etapa lleva lo que la pantalla tiene que nombrar (§8)",
+      "propuesta": "incremental",
+      "resultado": "falsa",
+      "evidencia": "stageDebriefSchema.stage es { raceKey, raceId, season, day, name, lengthKm, tt }: sin from ni to. apps/web/src/components/LastRaceReport.tsx l. 55 a 58 ya pinta hoy «Stage 3 · Gandia → Alcoi» ([DUEÑO 23])."
+    }
+  ],
+  "duenio": [
+    {
+      "decision": "Cómo se llaman las notas, dónde se leen y si se ve el número de versión (jugador D-1; incremental D-9)",
+      "de_quien": "dueño",
+      "opciones": [
+        "Engine notes, en página propia y pública, desde el pie",
+        "Race engine, con dos pestañas (What changed, How it races today)",
+        "What's new"
+      ],
+      "defecto": "Engine notes, con las reglas de hoy en una segunda pestaña; el número se ve ahí y en cada explicación"
+    },
+    {
+      "decision": "Nombre y voz de la explicación (jugador D-2)",
+      "de_quien": "dueño",
+      "opciones": [
+        "Debrief en tercera persona (He lost…)",
+        "Debrief en segunda persona (You lost…)"
+      ],
+      "defecto": "Debrief, en segunda persona y sin consejo. Stage report no debe llegar: choca con Report (00-encargo.md §2.6)"
+    },
+    {
+      "decision": "Qué es perder para quien corre para otro (jugador D-14; incremental D-4)",
+      "de_quien": "dueño",
+      "opciones": [
+        "contra el ganador, con la fila de su hombre delante",
+        "contra su hombre",
+        "las dos, en pestañas"
+      ],
+      "defecto": "contra el ganador, y antes «{target} finished {place}. You were in his group until km {km}.»"
+    },
+    {
+      "decision": "El arreglo que cambia lo que hace una orden, y un arreglo a mitad de una vuelta (incremental D-2; jugador D-4)",
+      "de_quien": "dueño",
+      "opciones": [
+        "entra cuando esté, con nota y aviso a quien tiene hojas tocadas",
+        "con un día real de antelación",
+        "espera a un día sin vueltas a medias (hasta 11,75 días reales, medido)",
+        "espera al cambio de temporada (hasta 91 días reales)"
+      ],
+      "defecto": "cuando esté listo y solo si la pantalla ya prometía lo que pasa a hacer (contradicts); si toca hojas guardadas, nota y aviso 4 días de juego antes; nunca esperar a un día sin vueltas"
+    },
+    {
+      "decision": "Quién decide la clase de un cambio (jugador D-15; incremental §5.4, sin subirla)",
+      "de_quien": "dueño",
+      "opciones": [
+        "propone quien hace el PR y, con el mundo abierto, season, world, excepción y arreglo que toca órdenes esperan su sí",
+        "todo pasa por él"
+      ],
+      "defecto": "propone quien hace el PR, y esas cuatro esperan su sí"
+    },
+    {
+      "decision": "Antelación de un cambio de temporada (jugador D-3; incremental D-7)",
+      "de_quien": "dueño",
+      "opciones": ["14 días de juego", "28 días de juego", "56 días de juego"],
+      "defecto": "28 días de juego, que son 7 reales"
+    },
+    {
+      "decision": "Cuándo avisa el navegador (jugador D-5; incremental D-1)",
+      "de_quien": "dueño",
+      "opciones": [
+        "ninguno en el diseño base",
+        "solo un cambio de temporada anunciado y un arreglo que toca hojas suyas",
+        "toda nota"
+      ],
+      "defecto": "solo un cambio de temporada anunciado y un arreglo que toca hojas suyas: es el canal que él aceptó ([DUEÑO 22])"
+    },
+    {
+      "decision": "Notas hacia atrás (jugador D-12; incremental D-8)",
+      "de_quien": "dueño",
+      "opciones": ["ninguna, con una línea base", "las 26 de la v66 a la v91"],
+      "defecto": "ninguna: las dos notas de la v91, la de W4 y las reglas de base en prosa"
+    },
+    {
+      "decision": "De qué etapas se da la explicación (ninguna la sube a §15; 00-encargo.md §9 la da por no decidida)",
+      "de_quien": "dueño",
+      "opciones": ["solo la última", "cualquiera propia ya vista, acabada o no"],
+      "defecto": "cualquiera propia ya vista, como proponen las dos"
+    },
+    {
+      "decision": "Cuánto del motor se publica (ninguna la sube a §15)",
+      "de_quien": "dueño",
+      "opciones": [
+        "las reglas en palabras y en lo que el jugador ve (km, cerillos, parte de su depósito)",
+        "además, los multiplicadores y umbrales de las constantes"
+      ],
+      "defecto": "las reglas en palabras, y nunca la escala de un atributo"
+    },
+    {
+      "decision": "Si las piernas del día se enseñan, y cómo (incremental D-5; jugador D-10 lo da por hecho)",
+      "de_quien": "dueño",
+      "opciones": [
+        "palabra y cifra (A bad day: 96 % of your level.)",
+        "solo palabra",
+        "no se enseñan"
+      ],
+      "defecto": "palabra y cifra relativa: un hueco lo lee como un fallo ([DUEÑO 15])"
+    },
+    {
+      "decision": "Cuándo pasa el mundo a abierto y qué se le dice a un probador del reinicio (jugador D-13; incremental D-3 y D-10)",
+      "de_quien": "dueño",
+      "opciones": [
+        "con el último reinicio",
+        "con la primera cuenta aprobada que no sea la suya",
+        "en una fecha"
+      ],
+      "defecto": "con el último reinicio y por orden suya; entre tanto, la frase de mundo de prueba en la página y en Terms. Qué conserva un probador no lo puede cerrar la síntesis"
+    },
+    {
+      "decision": "Compensar a quien un cambio perjudica (jugador D-9; incremental D-6)",
+      "de_quien": "dueño",
+      "opciones": ["no", "caso a caso, en E7"],
+      "defecto": "no, y ninguna etapa corrida se recalcula"
+    },
+    {
+      "decision": "Pedir el gancho al motor (jugador D-10)",
+      "de_quien": "síntesis",
+      "opciones": [],
+      "defecto": "sí: piernas y cita, en PR aparte. La decisión 3 ya lo permite si se prueba que lo guardado no basta, y la prueba está escrita (incremental §4.6). Dónde se guardan es del juez de coste"
+    },
+    {
+      "decision": "El Debrief dentro de la página de etapa (jugador D-6), la tira gráfica (D-7), cómo se vigila la ventana (D-8) y las cinco opciones sin efecto (D-11)",
+      "de_quien": "síntesis",
+      "opciones": [],
+      "defecto": "página propia, y a Watch solo el enlace (decisión 5); sin componente nuevo; lo que diga el juez de coste; y No effect en E5, con la lista entregada a la táctica"
+    }
+  ]
+}

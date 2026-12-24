@@ -35,8 +35,12 @@ hojas de órdenes: sus cuentas no son las de un pelotón de producción. A produ
    de 0,895 a 1,105), su apetito de atacar, el dado de la aduana. Un gancho lo sacaría, al precio de
    los de E2: dos PR con 58 de 58 etapas idénticas y, medido, 19 min de reloj de bancos por push.
 4. **De las once palancas de la hoja el motor no lee `chasePolicy`, y de las seis formas de
-   `triggerOn` lee cuatro** (§1). La cita no es una orden: multiplica por 3 el peso del corredor en
-   un sorteo que solo existe si su grupo tira intento en ese tramo (§3).
+   `triggerOn` lee cuatro** (§1). (Añadido después de las propuestas: de las siete metas de
+   `dayGoal`, `metasDelDia` solo deriva algo de cuatro, `ganar`, `general`, `puntos` y `montana`;
+   `grupeto`, `ahorrar` y `servir` no cambian nada en la etapa, y ningún otro fichero del motor lee
+   `dayGoal`: `packages/engine/src/stage/citas.ts` l. 107 a 123. Lo vio la propuesta `incremental`,
+   por lectura y `grep`, sin correr etapas.) La cita no es una orden: multiplica por 3 el peso del
+   corredor en un sorteo que solo existe si su grupo tira intento en ese tramo (§3).
 5. **Los sucesos dicen poco de un corredor y el parte tiene trampas** (§2, §8): caerse o quedar
    encerrado no son sucesos; en las dos llanas medidas, dos de cada tres no tienen suceso ni marca
    en el parte; `kmEnFuga` no es ir en la fuga y `pajaraKm` no ve al que se vacía descolgado.

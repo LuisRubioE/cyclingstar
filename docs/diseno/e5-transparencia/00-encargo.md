@@ -186,6 +186,14 @@ punto 8); y la regla por clases tiene que decir qué pasa con el cambio que enca
 vez, no solo con el que no encaja en ninguna (§9.1, punto 2). El mapa 03 cita las líneas de este
 fichero tal como estaban en el commit `b6df331`.
 
+Las propuestas y los juicios corrigieron cuatro cosas más de los mapas, ya escritas en ellos y
+comprobadas por el orquestador en el código y en la bitácora: el dueño sí contestó a la pregunta que
+dejó la v91, en el código (mapa 03 §3.2 y §5); la forma de la orden guardada sí dice si había hoja
+(mapa 02 §2); de las siete metas del día el motor solo deriva algo de cuatro (mapa 01, punto 4 del
+resumen); y las cifras de la v91 que daba el mapa 03 eran las de después del arreglo (mapa 03 §3.2).
+Las propuestas y los juicios citan las líneas de los mapas y de `01-fase-propuestas.md` tal como
+estaban en el commit `919a3f2`, antes de estas correcciones.
+
 ## 3. Las preguntas que el diseño tiene que contestar
 
 No son las secciones del documento: son lo que ninguna propuesta puede dejar sin decidir.

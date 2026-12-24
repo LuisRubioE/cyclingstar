@@ -80,8 +80,9 @@ la del enlace de `Watch`, está en el punto 5):
 11. **El snapshot guarda la orden que corrió, no de quién era** (mapa 02 §2): quien corrió con las
     automáticas las lee como `Your orders`. El tick sí sabe de dónde venía cada una
     (`stageOrdersFrom`, `packages/db/src/stageRun.ts` l. 213 a 237, fuera del motor). Y, deducido y
-    no probado, el primer guardado escribe la hoja de todas las etapas que se ven: desde entonces las
-    no tocadas corren `libre` y `reservon`, no las automáticas.
+    no probado, el primer guardado escribe la hoja de todas las etapas que se ven: desde entonces
+    las no tocadas corren `libre` y `reservon`, no las automáticas. (Corregido después: la forma de
+    la orden guardada sí separa hoja de no hoja, mapa 02 §2.)
 12. **Parte de lo que hoy cuenta `Your last race` es falso** (mapa 02 §1): `How the stage unfolded`
     contradice a la etapa guardada en 4 de las 6 congeladas; el veredicto no lee ni un suceso ni el
     parte y habla de un plan cumplido; al 58 % de los que llegan (539 de 923) les diría

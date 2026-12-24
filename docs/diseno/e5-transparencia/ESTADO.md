@@ -1,10 +1,12 @@
 # E5 · Estado del proceso de diseño
 
-Estado: **fase 2 a medias**, el 24 de diciembre de 2026 por la tarde. Los tres mapas están escritos y
-revisados y el brief está corregido con ellos. La propuesta `jugador` está escrita. A la
-`incremental` la cortó el límite de cinco horas a los trece minutos, y vuelve a correr desde las
-18:25 UTC con los dos jueces detrás, uno a la vez. El dueño contestó las cuatro preguntas de la fase 0
-con «Usar recomendaciones» y una quinta con un sí (`00-encargo.md` §9), y pidió no parar entre fases.
+Estado: **fases 2 y 3 hechas, fase 4 en marcha**, el 24 de diciembre de 2026 por la noche. Las dos
+propuestas y los dos juicios están escritos y revisados. Los jueces no coinciden (uno da
+`incremental` por 36 a 33 y el otro `jugador` por 32 a 31) y, con la regla escrita de antemano,
+manda la suma: la base de la síntesis es `incremental`, por 67 a 65, con lo que el jugador lee
+traído de `jugador`. El arquitecto y el redactor corren desde la noche del 24, uno tras otro. El
+dueño contestó las cuatro preguntas de la fase 0 con «Usar recomendaciones» y una quinta con un sí
+(`00-encargo.md` §9), y pidió no parar entre fases.
 
 Empezado el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»: E2 en producción y
 encendido, E3 implementado, E4 implementado salvo su PR 15, y el motor v91). El documento final será
@@ -92,20 +94,48 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
 - **Una corrección más al mapa 03**, que encontró esa propuesta y comprobó el orquestador: el dueño
   sí contestó a la pregunta que le dejaba la v91, y la respuesta está en el código desde el 2 de
   octubre (`apps/web/src/domain/raceOrdersDraft.ts` l. 84 a 100).
+- **Fase 2, la propuesta `incremental`** (24 de diciembre): `propuestas/incremental.md`, 532 líneas
+  y un plan de once PR. Su idea: E5 cabe en lo que ya se guarda, sin tablas, columnas ni migraciones
+  nuevas. Las notas son un fichero tipado del repositorio que viaja en el commit del cambio, con un
+  candado de tres tests; uno de ellos, una huella del código del motor, obliga a declarar también el
+  cambio que no sube la versión. «Por qué perdí» se calcula al leer, alrededor del último km en que
+  el corredor iba a la altura del ganador, con un catálogo de 31 frases. Y la regla es un campo de
+  la nota, con cinco clases que colocan las 26 versiones de la v66 a la v91; «entrar en el cambio de
+  temporada» es desplegar dentro del hueco de 64 días de juego sin carreras.
+- **Fase 3, los dos juicios** (24 de diciembre): `juicios/motor-coste.md` y `juicios/cobertura.md`,
+  cada uno con su `.json`. Entre los dos repitieron 48 afirmaciones de las propuestas: 22 salieron
+  ciertas, 20 a medias y 6 falsas. El juez del motor y del coste da `incremental` por 36 a 33: no
+  pide migración, no toca el tick ni el motor, y su primer PR ya quita lo falso que hoy cuenta
+  `Your last race`. El de la cobertura da `jugador` por 32 a 31: lo que el jugador lee está mejor
+  contado ahí. No coinciden, así que manda la suma (`03-fase-sintesis.md`): la base es
+  `incremental`, por 67 a 65. Los dos coinciden en qué pone cada una: de `incremental`, el armazón y
+  el coste; de `jugador`, lo que el jugador lee (la clase del momento decidida por los relojes de
+  grupo, todos los sucesos de su corredor, el km traducido al que `Watch` entiende y el «desde» en
+  día de juego). Lo más grave que hallaron:
+  - Las dos propuestas escribían reglas del motor que el código desmiente: quién disputa una cima y
+    una meta volante, a quién nombra un suceso de ataque y dónde se cobra el negarse a relevar. El
+    orquestador lo comprobó en `packages/engine/src/stage/simulate.ts`, y tienen razón los jueces.
+  - `jugador` levantaba una columna nueva sobre una premisa falsa: que después no se puede saber si
+    una orden venía de una hoja. La forma de la orden guardada lo dice.
+  - `incremental` dejaba a medias dos peticiones del encargo: «qué hizo su corredor» se quedaba en
+    una ventana de cuatro km alrededor de la decisión, y el «desde cuándo» era una fecha tecleada
+    por quien fusiona.
+- **Tres correcciones más a los mapas**, halladas por la propuesta `incremental`, repetidas por los
+  jueces y comprobadas por el orquestador: la forma de la orden guardada sí separa hoja de no hoja
+  (mapa 02 §2); de las siete metas del día el motor solo deriva algo de cuatro (mapa 01, punto 4 del
+  resumen); y las cifras de la v91 que daba el mapa 03 eran las de después del arreglo. Están en
+  `00-encargo.md` §2.7. Las propuestas y los juicios citan las líneas de los mapas tal como estaban
+  en el commit `919a3f2`.
 - El entorno: un clon de `8e2eb4e` en `<scratchpad>/repo`, con `pnpm install --frozen-lockfile` y
   `pnpm exec tsc -b` hechos, y un test del motor en verde.
 
 ## Lo que queda
 
-1. **Fase 2**: falta la propuesta `incremental` (la `jugador` ya está). Las lentes: `jugador` (parte de lo que el jugador lee,
-   entiende y puede comprobar) e `incremental` (parte de lo ya guardado y del menor cambio de
-   código). Sus instrucciones están en `01-fase-propuestas.md`.
-2. **Fase 3**: dos jueces (el motor y el coste; la cobertura y la fidelidad al dueño).
-3. **Fase 4**: la síntesis, con un arquitecto (veredicto, glosario, decisiones `D-nn` y esqueleto) y
-   un redactor.
-4. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
+1. **Fase 4**: la síntesis sobre `incremental`, con un arquitecto (veredicto, glosario, decisiones
+   `D-nn` y esqueleto) y un redactor. En marcha.
+2. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
    un corrector y un auditor.
-5. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
+3. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
 
 ## El coste, medido
 
@@ -116,21 +146,28 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
 | mapa 03, primer intento                               | 144.362 | 47                      | 5       |
 | mapa 03, segundo intento                              | 329.187 | 182                     | 38      |
 | propuesta `jugador`, y 13 minutos de la `incremental` | 581.511 | 264                     | 79      |
+| propuesta `incremental`                               | 337.026 | 102                     | 51      |
+| juez `motor-coste`                                    | 229.992 | 82                      | 33      |
+| juez `cobertura`                                      | 339.518 | 101                     | 40      |
 
 El primer intento del mapa 03 se perdió: la cuenta llegó a su límite de uso de cinco horas a las
 19:21 UTC del 23 de diciembre y el límite se levantó a las 20:50 UTC. Al segundo intento lo cortó
 otro límite, el de uso del modelo, a las 21:50 UTC, cuarenta minutos después de abrirse la ventana
 nueva; ese se repuso a las 12:00 UTC del 24. Esta vez no se perdió nada, porque el fichero ya estaba
 entero. La ventana de las 13:00 a las 18:00 UTC del 24 se agotó a las 14:29 UTC, con una propuesta
-entera y trece minutos de la otra. Quedan nueve agentes.
+entera y trece minutos de la otra. En la ventana de las 18:00 a las 23:00 UTC cupieron la propuesta
+`incremental` y los dos jueces, sin ningún corte. Quedan seis agentes.
 
 **Lo que de verdad gasta**, medido en la transcripción de la propuesta `jugador`: 220 llamadas al
 modelo, y en cada una se relee todo el contexto. Fueron 50 millones de tokens releídos, 0,9 millones
 escritos y 0,39 millones de salida. La columna Tokens de la tabla es la cifra que da el flujo y se
 queda muy corta. Un agente empieza con unos 64 mil tokens de sistema, y leer el brief, las
 instrucciones y los mapas le sumaba otros 125 mil antes de hacer nada. De ahí salen dos cambios: las
-copias de lectura sin el relleno de las tablas y pedir a los agentes que agrupen sus comandos. A este
-ritmo cabe más o menos un agente y medio por ventana de cinco horas.
+copias de lectura sin el relleno de las tablas y pedir a los agentes que agrupen sus comandos. Con
+los dos cambios, la propuesta `incremental` dio 95 llamadas al modelo y releyó 21 millones de
+tokens, y los dos jueces dieron 63 y 100 llamadas y releyeron 11,6 y 22,2 millones. Los tres juntos
+gastaron más o menos lo que la propuesta `jugador` sola, y cupieron en una sola ventana de cinco
+horas.
 
 ## Decisiones del proceso
 
@@ -168,6 +205,9 @@ main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde enton
   propuestas van en otra carpeta, para que un proponente no tropiece con la otra.
 - **Los jueces no leen los tres mapas enteros**: cada uno lee entero el de su foco y el resumen de
   los demás, y va a la sección concreta cuando comprueba una afirmación.
+- **El orquestador comprueba en el código lo que los jueces dan por falso** antes de pasarlo a la
+  síntesis, y le deja escrito al arquitecto lo que revisó: las sumas, que las listas del juez que
+  eligió la otra base están escritas contra ella, y seis hechos comprobados.
 - **Los commits terminan con los dos trailers tal como los da la sesión**, que es lo que pide el
   dueño. Fuera de esos trailers, ningún commit ni PR nombra un modelo.
 - **El PR del diseño se abre en borrador al ensamblar**, como en E4. Hasta entonces, cada fase se

@@ -151,7 +151,13 @@ de la carrera (`raceOrders.ts` l. 172 a 195): desde el primer guardado, las no t
 
 **En el informe**, `Coach's default plan.` solo sale si `orders` es null (`LastRaceReport.tsx` l.
 100 a 108), sin snapshot o sin el corredor en él (`raceReport.ts` l. 170 a 180): el snapshot guarda
-la orden que corrió, no de quién era. Al copiar una etapa no van `chasePolicy`, `dayGoal` ni
+la orden que corrió y ningún campo dice de quién era. (Corregido después de las propuestas: su forma
+sí separa hoja de no hoja. Con hoja, la orden guardada lleva siempre la clave `effort`; sin hoja,
+nunca: `stageOrdersFrom`, `packages/db/src/stageRun.ts` l. 213 a 236; `effort` es `notNull`,
+`packages/db/src/schema.ts` l. 777; `packages/engine/src/world/autoOrders.ts` no nombra `effort`. Lo
+vio la propuesta `incremental` y lo repitieron los dos jueces. La forma no separa las automáticas
+del respaldo fijo, que salen de las mismas cuatro claves, y «con hoja» no quiere decir que el
+jugador eligiera esa etapa.) Al copiar una etapa no van `chasePolicy`, `dayGoal` ni
 `refuseRelayTeams` (`raceOrdersEdit.ts` l. 50 a 67); elegir `Stage hunter` pone `Aggressive`, por
 algo de la v91 que solo dice un comentario (`raceOrdersDraft.ts` l. 84 a 101); el pronóstico del
 tiempo sale de la semilla de la etapa, con `ENGINE_VERSION` (`routes/races.ts` l. 140 a 146).

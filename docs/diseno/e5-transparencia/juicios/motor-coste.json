@@ -1,0 +1,496 @@
+{
+  "foco": "motor-coste",
+  "ganadora": "incremental",
+  "puntuaciones": [
+    {
+      "propuesta": "jugador",
+      "cobertura": 8,
+      "coherencia": 6,
+      "verdad": 6,
+      "experiencia": 8,
+      "coste": 5,
+      "justificacion": "Cobertura 8: lo cubre todo, con el aviso del navegador dentro del plan; le faltan la ruta del corte de versión de una carrera, el cruce en una crono y el dato de la cita del tiempo. Coherencia 6: acierta donde va más lejos que los mapas (el km de `Watch`, la reserva que se recarga, las tres metas sin efecto) y falla en cuatro sitios que sostienen piezas: la cima, los protagonistas de `attack_go`, la columna `orders_from` y «una nota por versión». Verdad 6: tiene la mejor red contra la frase falsa (el recibo, la negación solo de contadores, los tests F) y aun así su catálogo diría cuatro cosas de más: `He attacked` al que saltó detrás, la cima, `3 times as likely to go` y `left this stage untouched`. Experiencia 8 (desde mi foco): cada frase lleva a un km que `Watch` entiende, la puerta dice qué hacer con una etapa sin ver y «leído» va con la cuenta. Coste 5: una migración, el tick, cuatro cierres del candado, un job que lee producción y un tipo de aviso, para llegar a la primera pantalla verdadera en el PR 7."
+    },
+    {
+      "propuesta": "incremental",
+      "cobertura": 7,
+      "coherencia": 7,
+      "verdad": 7,
+      "experiencia": 6,
+      "coste": 9,
+      "justificacion": "Cobertura 7: cubre las tres piezas y las once palancas; deja fuera del base el aviso del navegador, «leído» es por aparato, y X2, la cita del tiempo y el enlace sin traducir son agujeros. Coherencia 7: lo que afirma de lo guardado, que es lo que sostiene su esqueleto, sale (cero migraciones es posible, el origen de la orden está en el snapshot, la huella y sus cinco commits, el LRU); falla en las hojas tantas veces como `jugador`: `Who was drawn`, las pancartas, el recargo y la forma del gancho. Verdad 7: es el catálogo más prudente y el único medido con partes y sprints; tres frases que no se sostienen (comprobaciones 7, 8 y 18), una de ellas sobre una palanca del cruce, y un silencio de más (los 28 de `apart`). Experiencia 6 (desde mi foco): un enlace que aterriza en otro momento, un solo 404 para tres casos y catorce reglas tecleadas que pueden quedarse viejas. Coste 9: ninguna migración, ni el tick, ni E4 en el base; el PR 1 quita lo falso en un día (estimado por ella) y cada PR se revierte solo; lo que cuesta de mantener es la huella."
+    }
+  ],
+  "injertos": [
+    {
+      "id": "I-motor-coste-01",
+      "de": "jugador",
+      "seccion": "§4.2",
+      "que": "La clase del momento por posición, con sus dos reglas (la decide el reloj de grupo; «attacked» solo si el grupo nuevo es de origen `attack` y nace en ese bloque), en lugar de los tipos `apart` y `split` de la base (§4.2).",
+      "porque": "En 28 de 761 (3,7 %, medido con cruce.mjs) la base dice `The stage record does not say how you separated.` cuando los relojes dicen que se descolgó. Es más del 2 % que la propia base pone de alarma (§13)."
+    },
+    {
+      "id": "I-motor-coste-02",
+      "de": "jugador",
+      "seccion": "§4.2 y §11",
+      "que": "`came_back` y la propiedad del test: tras un `dropped` o un `passed`, el reloj de su grupo es peor que el del ganador en todos los bloques siguientes.",
+      "porque": "El momento puede ser cierto y no ser donde perdió (3 de 543, medido con hilo7.mjs), y la propiedad es lo que impide que vuelva el error de `hilo.mjs` (clasificar por quién cambia de grupo)."
+    },
+    {
+      "id": "I-motor-coste-03",
+      "de": "jugador",
+      "seccion": "§4.6 y §10",
+      "que": "`watchKm` y `WATCH_LEAD_KM`: traducir el km del hecho al km de la cabeza de carrera, añadido al contrato `line` de la base (§8), que solo lleva `km`.",
+      "porque": "`Watch` salta por el km de la cabeza (`kmSeekOf`, apps/web/src/domain/broadcast/player.ts l. 1365 a 1373): el `km=N` de la base aterriza antes de que llegue el grupo del corredor."
+    },
+    {
+      "id": "I-motor-coste-04",
+      "de": "jugador",
+      "seccion": "§4.4 y §11",
+      "que": "Los números de las reglas leídos de las constantes al pintar, y `checkedAt` igual a `ENGINE_VERSION`, aplicados a las catorce entradas de base de §3.7.",
+      "porque": "La base teclea las cifras (`tripled`, `15 %`, `72 %`, `22 %`) y ningún test las ata a las constantes: se quedan viejas sin que nada se ponga rojo."
+    },
+    {
+      "id": "I-motor-coste-05",
+      "de": "jugador",
+      "seccion": "§11",
+      "que": "El test que enumera las columnas de `stage_orders` y falla si a una le falta su fila del cruce, y el que comprueba la lista de `Not read` contra `metasDelDia` desde `apps/api`.",
+      "porque": "Sin él la frase `Not read by the engine` miente el día que la táctica cablee una palanca, y una duodécima palanca entra sin su cruce."
+    },
+    {
+      "id": "I-motor-coste-06",
+      "de": "jugador",
+      "seccion": "§4.5",
+      "que": "La forma del gancho: un campo aparte y opcional en `StageOutput` y una columna `jsonb` anulable en su mismo PR, con los códigos `held` y `not_there`, y quitando `sorteo`.",
+      "porque": "Así `efforts` sigue idéntico y la versión no se discute (docs/retransmision.md l. 12739 a 12740), y `sorteo` pide algo que ya se guarda: el instigador es el primer protagonista del suceso."
+    },
+    {
+      "id": "I-motor-coste-07",
+      "de": "jugador",
+      "seccion": "§4.5",
+      "que": "El relleno de las etapas ya corridas con la 91 antes de la subida siguiente, con una condición que `jugador` no pone: escribir solo si la repetición da los puestos, los tiempos y el parte guardados.",
+      "porque": "Sin relleno toda etapa de este mundo se queda sin su porqué para siempre; y la identidad con un pelotón de producción no está medida (mapa 01, lo no comprobado, punto 3)."
+    },
+    {
+      "id": "I-motor-coste-08",
+      "de": "jugador",
+      "seccion": "§4.7",
+      "que": "El fuera de control por inferencia (sin fila de resultado, sin `out` en la línea y con `time_cut` en la etapa), en lugar de la condición de X2.",
+      "porque": "El suceso `time_cut` nombra solo a los tres primeros eliminados (simulate.ts l. 9292 a 9300): el cuarto se queda sin frase."
+    },
+    {
+      "id": "I-motor-coste-09",
+      "de": "jugador",
+      "seccion": "§8",
+      "que": "La puerta (`gate`, letra G, con su entrada en `B1B_VEIL` y en §11.18 de docs/retransmision.md) en lugar del 404 único, decidida antes que nada.",
+      "porque": "El 404 no deja decirle al jugador que vea la etapa primero, y el precedente existe: `last-race` con `ready` (mapa 02 §6)."
+    },
+    {
+      "id": "I-motor-coste-10",
+      "de": "jugador",
+      "seccion": "§3.3 y §3.4",
+      "que": "L3: la línea `Nota del jugador: <id>` en la sección de docs/balance.md, comprobada en las dos direcciones, en lugar de «la cabecera existe»; aceptando varias secciones por versión.",
+      "porque": "Ata la nota en inglés a su medida. Hay tres cabeceras `## v90` (l. 17672, 17741 y 17860): tiene que decir «alguna de las secciones»."
+    },
+    {
+      "id": "I-motor-coste-11",
+      "de": "jugador",
+      "seccion": "§8 y §12",
+      "que": "Retirar el respaldo que re-simula (packages/db/src/raceReport.ts l. 192 a 194), en el PR 8 de la base.",
+      "porque": "Son de 1,4 a 4,9 s de JavaScript síncrono en una ruta de jugador (mapa 01 §4), y con otra versión del motor cuenta otra carrera."
+    },
+    {
+      "id": "I-motor-coste-12",
+      "de": "jugador",
+      "seccion": "§5.4",
+      "que": "L4 como job: con la regla en `open`, el CI lee `gameDay` de `GET /health`, en lugar de pegar a mano la salida de `scripts/engine-window.mjs`.",
+      "porque": "El mismo dato, sin depender de que quien fusiona se acuerde. Sigue mirando al PR y no al despliegue (hueco H-motor-coste-04)."
+    },
+    {
+      "id": "I-motor-coste-13",
+      "de": "jugador",
+      "seccion": "§4.3 y §11",
+      "que": "«Una negación solo sale de un contador»: cada plantilla declara si niega y de qué campo.",
+      "porque": "Las frases de la base que niegan (`Nothing shows you contested it.`, `the stage log does not name you`) no tienen hoy esa red."
+    }
+  ],
+  "objeciones": [
+    {
+      "id": "O-motor-coste-01",
+      "seccion_ganadora": "§4.2 y §13",
+      "que": "Los tipos `apart` y `split` salen del origen del grupo y dejan al 3,7 % sin su hecho. Se resuelve con I-motor-coste-01.",
+      "evidencia": "Medido, `node cruce.mjs <clon>`: de 761 que llegan sin ganar en las cinco congeladas en línea, 28 (27 de race-colombia-e5) son `apart` en la base y `dropped` por relojes; 44 (race-flanders-e1) son `split` frente a `winner_went`, las dos verdad."
+    },
+    {
+      "id": "O-motor-coste-02",
+      "seccion_ganadora": "§4.4 y §4.6",
+      "que": "`Who was drawn to start it is not saved.` es falsa. La fila de la cita tiene que nombrar al primer protagonista si iba en su grupo, y antes hay que comprobar con qué se sabe eso (`datos.grupo` o la línea).",
+      "evidencia": "packages/engine/src/stage/simulate.ts l. 7152 a 7153: el instigador es siempre el primer protagonista de `attack_go` y de `attack_swarm` (l. 7184)."
+    },
+    {
+      "id": "O-motor-coste-03",
+      "seccion_ganadora": "§3.7 y §4.4",
+      "que": "`base-banners` («work the same way») y las dos filas de disputar: la volante es del grupo de cabeza y la cima de toda la carrera. `Nothing shows you contested it.` tiene que separar «no ibas en el grupo de cabeza», que la línea dice.",
+      "evidencia": "simulate.ts l. 9095 a 9099 (meta volante, solo el grupo de cabeza) y l. 9101 a 9108 (cima, todos los grupos por orden de paso); l. 9345 a 9348 y 9453 a 9456."
+    },
+    {
+      "id": "O-motor-coste-04",
+      "seccion_ganadora": "§4.3",
+      "que": "X2 no cubre al cuarto eliminado por fuera de control ni a los siguientes.",
+      "evidencia": "simulate.ts l. 9292 a 9300: salen de carrera todos los eliminados y el suceso nombra a los tres primeros."
+    },
+    {
+      "id": "O-motor-coste-05",
+      "seccion_ganadora": "§4.6",
+      "que": "El gancho va dentro del parte y su lista de vetos está incompleta: faltan el reservón que se guarda y los dos vetos de la fuga. Las dos claves saldrían además por el diario propio.",
+      "evidencia": "docs/retransmision.md l. 12739 a 12740 (la identidad se mide sobre `efforts`; la v73 subió por una clave nueva); simulate.ts l. 7110 a 7114; tactics.ts l. 455 a 458; packages/shared/src/contracts.ts l. 456."
+    },
+    {
+      "id": "O-motor-coste-06",
+      "seccion_ganadora": "§3.4",
+      "que": "La huella: su alcance por carpeta deja fuera el grabador de producción; todo PR que toque el motor edita la misma constante y dos abiertos a la vez chocan; el test en `packages/engine/` enciende los bancos cuando se toca; y a la prueba 1 le vale una entrada `silent`.",
+      "evidencia": "Medido con `git ls-files`: 78 ficheros y 2.392.692 bytes, sin `sim/**`, que tiene 31 fuentes que no son tests (`sim/timeline.ts`, `sim/raceRadio.ts`); `ab710c8` solo toca `sim/timeline.ts`. .github/workflows/ci.yml l. 218."
+    },
+    {
+      "id": "O-motor-coste-07",
+      "seccion_ganadora": "§4.6",
+      "que": "El enlace `km=N` lleva el km del hecho sin traducir al km de la cabeza.",
+      "evidencia": "apps/web/src/domain/broadcast/player.ts l. 1365 a 1373; apps/web/src/pages/StageWatch.tsx l. 800 a 811."
+    },
+    {
+      "id": "O-motor-coste-08",
+      "seccion_ganadora": "§5.3",
+      "que": "La `fix` con `touches` espera a un día sin vueltas a medias: hasta 47 días de juego (11,75 reales) más su aviso, cuando el defecto daña a esa misma vuelta.",
+      "evidencia": "Medido, `node espera.mjs <clon>/packages/engine/dist`: la racha más larga con alguna vuelta a medias va del día 104 al 150. La propuesta lo dejó sin medir (§5.3)."
+    },
+    {
+      "id": "O-motor-coste-09",
+      "seccion_ganadora": "§3.7",
+      "que": "`base-effort` cuenta uno de los tres efectos de `effort`, y `base-time-trial` y `base-day-goal` salen de un `grep` que la propia propuesta pide repetir.",
+      "evidencia": "simulate.ts l. 6166 a 6176 (tolerancia), l. 1633 a 1635 (un cerillo más); packages/engine/src/stage/teamPlan.ts l. 710 a 721 (presupuesto del equipo)."
+    },
+    {
+      "id": "O-motor-coste-10",
+      "seccion_ganadora": "§4.4",
+      "que": "`You never shared a move with {teams}.`, dicha como `not in play`, es falsa si compartieron el pelotón: el recargo se cobra en cualquier grupo.",
+      "evidencia": "simulate.ts l. 862 a 866 y 896; `relayTurn` tiene una sola llamada (l. 5115), dentro de `advance`, que corre para el pelotón (l. 7753), los escapados (l. 7762) y los descolgados (l. 7857)."
+    },
+    {
+      "id": "O-motor-coste-11",
+      "seccion_ganadora": "§4.4 y §8",
+      "que": "Dos valores de origen (`sheet` y `automatic`) para tres fuentes: al corredor sin equipo que el planificador deja neutro no le corrió ninguna orden automática de un equipo.",
+      "evidencia": "packages/db/src/stageRun.ts l. 217 a 221; packages/engine/src/world/autoOrders.ts l. 115, 274 y 297 a 312."
+    },
+    {
+      "id": "O-motor-coste-12",
+      "seccion_ganadora": "§8 y §12",
+      "que": "La letra del velo de `engine/seen` está sin decidir; el contrato trae hojas sin lector nombrado (`has`, `stage.raceId`); no dice dónde se cruzan el acta (apps/api) y el constructor (packages/db); y el PR 8 quita del contrato un veredicto que no está en él.",
+      "evidencia": "mapa 02 §6 (`frontera.test.ts`); apps/api/src/stageReplay.ts l. 401 y apps/api/src/routes/riders.ts l. 318 a 330; `grep -i verdict` en contracts.ts solo da `kitVerdictSchema`."
+    },
+    {
+      "id": "O-motor-coste-13",
+      "seccion_ganadora": "§3.2 y §5.4",
+      "que": "`announcedOn` y `mergedOn` se teclean en el mismo fichero: el test de los 7 días compara dos declaraciones. Lo comprobable es la fecha del commit de `main` que añadió la entrada.",
+      "evidencia": "incremental.md §3.2 (la forma de una entrada) y §5.4; ninguna tabla dice qué reglas valen desde qué día (mapa 01 §6)."
+    },
+    {
+      "id": "O-motor-coste-14",
+      "seccion_ganadora": "§4.4",
+      "que": "La cita del tiempo se da por `not in play` con `weather.spans`, que la propuesta no ha comprobado contra la condición del motor. Hasta entonces el estado es `unknown`.",
+      "evidencia": "simulate.ts l. 3187 a 3190 (`lluvia > 0`, o abanico abierto o viento lateral por encima del umbral)."
+    }
+  ],
+  "huecos": [
+    {
+      "id": "H-motor-coste-01",
+      "que": "La cita del tiempo: ninguna dice con qué dato guardado se prueba que llovió o que se abrió el abanico (simulate.ts l. 3184 a 3191), y cuando se cumple, la cita pasa a ser el km de ese momento (l. 1574 a 1578), que no se guarda."
+    },
+    {
+      "id": "H-motor-coste-02",
+      "que": "Qué hace `effort` entero: la tolerancia (simulate.ts l. 6166 a 6176), un cerillo más (l. 1633 a 1635) y el presupuesto del equipo (teamPlan.ts l. 710 a 721). Ninguna lo cuenta completo y las dos lo llaman regla."
+    },
+    {
+      "id": "H-motor-coste-03",
+      "que": "El arnés de los tests: las etapas congeladas no guardan parte, resultados ni entrada con órdenes, así que las frases del parte y el cruce piden un mundo de prueba con hojas de jugador que ninguna presupuesta; y el cruce no se ha medido con hojas de verdad."
+    },
+    {
+      "id": "H-motor-coste-04",
+      "que": "El momento del despliegue: qué lo dispara y si un CI en rojo impide fusionar no están en el repositorio; los candados y la vigilancia de la ventana miran al PR, y el cambio entra al desplegar. Nadie comprueba que `web` y `tick` corran el mismo commit (mapa 01 §6)."
+    },
+    {
+      "id": "H-motor-coste-05",
+      "que": "La versión de cada etapa de una carrera: `jugador` pinta el corte de versión sin ruta que lo sirva, e `incremental` solo lo dice etapa a etapa."
+    },
+    {
+      "id": "H-motor-coste-06",
+      "que": "El coste de punta a punta: las órdenes se leerían cargando `stage_snapshots.input` entero (de 102 a 121 KB, mapa 01 §8); ninguna propone una consulta `jsonb` para un corredor, y ni el «menos de 150 ms» de `jugador` ni el «Por debajo de 100 ms en frío» de `incremental` están medidos de punta a punta."
+    },
+    {
+      "id": "H-motor-coste-07",
+      "que": "La identidad de una repetición con un pelotón de producción no está medida, ni lo que cuesta un gancho nuevo por bloque (mapa 01, lo no comprobado, puntos 3 y 6). El relleno del gancho depende de lo primero."
+    },
+    {
+      "id": "H-motor-coste-08",
+      "que": "Una subida de versión cambia la semilla de toda etapa posterior (mapa 01 §5): un arreglo a mitad de vuelta cambia también el azar del resto. Ninguna nota de ejemplo lo dice y el diseño no decide si se dice."
+    }
+  ],
+  "comprobaciones": [
+    {
+      "afirmacion": "Clasifica a 766 de 766 (223, 432, 45, 66 y 0) y da un hecho con km a 225 de los 376 sin suceso propio (§0, §4.2).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "Medido: `node <scratchpad>/propuesta-jugador/hilo6.mjs <clon>` da 223; 111 más 321; 1 más 44; 17 más 49; 0. Sin suceso propio 376, y 151 de ellos llegan con el ganador."
+    },
+    {
+      "afirmacion": "`came_back` les pasa a 3 de 543 (§4.2).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "Medido: `node hilo7.mjs <clon>`: 543 llegan detrás, 48 iban con alguno que volvió, 3 siguieron juntos 1 km o más."
+    },
+    {
+      "afirmacion": "1.198 con tipo (555, 25, 543, 0, 3 y 72); los 555 con fila de sprint; `descuelgueKm` coincide en 120 de 643; la pájara cae antes en 8 y después en 48 (§0, §1, §4.2).",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "Medido: `node <scratchpad>/propuesta-incremental/medir.mjs <clon>` (28 s) y `medir3.mjs` (11 s): sus líneas TOTAL son idénticas a las guardadas por la propuesta."
+    },
+    {
+      "afirmacion": "Contradicción: la clase del momento se decide por los relojes de grupo (§4.2).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "Medido: `node <scratchpad>/juez-motor-coste/cruce.mjs <clon>` sobre 761 que llegan sin ganar: ninguno sin clase, y en los 28 que la otra deja en `apart` el reloj dice que quedaron detrás."
+    },
+    {
+      "afirmacion": "Contradicción: el tipo del momento se decide por el origen del grupo del `move` (§4.2).",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "Medido con cruce.mjs: coincide con los relojes en 689 de 761; 44 `split` son verdad dicha de otro modo; 28 `apart` (3,7 %) callan un descuelgue que la línea dice."
+    },
+    {
+      "afirmacion": "Contradicción: «El snapshot sí dice de quién era la orden, por su forma» (§1).",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "packages/db/src/stageRun.ts l. 225 (con hoja, `effort` siempre) y l. 217 a 221 (sin hoja); packages/engine/src/world/autoOrders.ts no nombra `effort` (grep, cero líneas); medir3.mjs lo enseña en la entrada guardada."
+    },
+    {
+      "afirmacion": "Contradicción: las tres fuentes de las órdenes «no se pueden reconstruir después», y por eso la columna `orders_from` (§4.4).",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "Hoja o no hoja sí se reconstruye (stageRun.ts l. 217 a 225) y la columna sobra. Lo que la forma no separa son las automáticas del respaldo: parten de las mismas cuatro claves (autoOrders.ts l. 115; el respaldo, l. 274 y l. 297 a 312)."
+    },
+    {
+      "afirmacion": "`tried` y la fila `When I go`: un `attack_go` suyo es `He attacked at km {km}.` (§4.3, §4.4).",
+      "propuesta": "jugador",
+      "resultado": "falsa",
+      "evidencia": "simulate.ts l. 7152 a 7153 (protagonistas: el instigador y hasta dos de los que saltan); l. 7256 a 7257 y 7300 a 7301 (solo el instigador suma `ataques`). Medido con cruce.mjs: 81 sucesos, 136 protagonistas, 55 no son el primero."
+    },
+    {
+      "afirmacion": "`Who was drawn to start it is not saved.` (§4.4), y de ahí `sorteo` en el gancho (§4.6).",
+      "propuesta": "incremental",
+      "resultado": "falsa",
+      "evidencia": "simulate.ts l. 7152 a 7153 y 7184: el instigador es siempre el primer protagonista. Lo que no se guarda es si él entraba en el sorteo y el reservón elegido que se guarda (l. 7110 a 7114)."
+    },
+    {
+      "afirmacion": "Contradicción: R6, `Only the group at the front of the race contests an intermediate sprint or a summit.` (§4.4).",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "simulate.ts l. 9095 a 9099: cierto para la meta volante. l. 9101 a 9108: falso para la cima, que disputan todos los grupos por orden de paso."
+    },
+    {
+      "afirmacion": "Contradicción: `base-banners`, las dos pancartas «work the same way» (§3.7).",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "Dentro del grupo la regla es la misma (l. 9345 a 9348 y 9453 a 9456), pero calla que la volante es solo del grupo de cabeza (l. 9095 a 9099)."
+    },
+    {
+      "afirmacion": "Tres de las siete metas del día no hacen nada, y `grupetoGiveUpKmToGo` no la lee nadie.",
+      "propuesta": "las dos",
+      "resultado": "cierta",
+      "evidencia": "packages/engine/src/stage/citas.ts l. 113 a 118; grep de `dayGoal` en el motor sin tests: citas.ts, types.ts l. 145 y un comentario; grep de la constante en packages, apps y scripts: solo constants.ts l. 6070."
+    },
+    {
+      "afirmacion": "El km de `Watch` es el de la cabeza de carrera, no el del corredor (§1, §4.6).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "apps/web/src/domain/broadcast/player.ts l. 1365 a 1373 (`kmSeekOf` compara con `headKm`); apps/web/src/pages/StageWatch.tsx l. 800 a 811."
+    },
+    {
+      "afirmacion": "La huella cubre 78 ficheros y 2,4 MB, y habría pedido cinco entradas en 81 días (§3.4).",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "Medido con `git ls-files`: 78 ficheros, 2.392.692 bytes; `git show --name-only` de los diez commits: los cinco que dice. Agujero: excluye `sim/**` (31 fuentes que no son tests, entre ellos el grabador `sim/timeline.ts`); `ab710c8` no habría pedido entrada."
+    },
+    {
+      "afirmacion": "El candado en `packages/engine/src/` corre en la suite rápida (incremental §3.4); L1 en `apps/api` no enciende los bancos (jugador §3.4).",
+      "propuesta": "las dos",
+      "resultado": "cierta",
+      "evidencia": "package.json l. 21 (`test:rapido` solo excluye `packages/engine/src/sim/**`); .github/workflows/ci.yml l. 218 (los bancos corren si el diff toca `packages/engine/`)."
+    },
+    {
+      "afirmacion": "El gancho «no sube la versión: es observación, como `533af5f`», y va dentro del parte, sin migración (§4.6).",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "docs/retransmision.md l. 12739 (la identidad de observar se mide sobre `results`, `events`, `efforts` e `incidents`) y l. 12740 (la v73 subió por una clave nueva en `datos`). `533af5f` añadió un campo aparte a la salida (mapa 01 §5)."
+    },
+    {
+      "afirmacion": "X2: el fuera de control sale del «suceso `time_cut` que le nombra» (§4.3).",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "simulate.ts l. 9292 a 9300: el suceso nombra a los tres primeros eliminados; el cuarto no tiene fila, ni abandono, ni nombre."
+    },
+    {
+      "afirmacion": "Los números de las tarjetas R1 a R9 son los de las constantes (§4.4).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "packages/engine/src/stage/tactics.ts l. 270 a 278 y 353 a 358; packages/engine/src/constants.ts l. 3151 a 3153, 4062, 4064, 4097, 4345, 4352, 5512, 6057, 6059, 6084 a 6092 y 6215."
+    },
+    {
+      "afirmacion": "Los textos de R2 (`3 times as likely to go`), R3 y R4 dicen la regla (§4.4).",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "R2: el 3 multiplica un peso (tactics.ts l. 473 a 476) que `chooseInstigator` normaliza (comentario de l. 482). R3 calla al recién cazado (l. 451). R4 calla el presupuesto del equipo (teamPlan.ts l. 710 a 721)."
+    },
+    {
+      "afirmacion": "Una `fix` con `touches` espera a un día sin vueltas a medias, que los hay (66); la espera más larga queda sin medir (§5.3).",
+      "propuesta": "incremental",
+      "resultado": "a medias",
+      "evidencia": "Medido: `node <scratchpad>/juez-motor-coste/espera.mjs <clon>/packages/engine/dist`: 130 días cierran sin ninguna, 66 fuera del hueco; la racha más larga con alguna a medias es de 47 días de juego (11,75 reales), del día 104 al 150."
+    },
+    {
+      "afirmacion": "`notice_log.kind` es `text` y la última migración es la 0058 (§7).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "packages/db/src/schema.ts l. 1478; packages/db/drizzle/0058_avisos.sql. Resuelve el «no lo sé» de incremental §7: un tipo de aviso nuevo no pide migración."
+    },
+    {
+      "afirmacion": "El recargo de `refuseRelayTeams` solo cuenta en «un grupo que no es el principal» (§4.4).",
+      "propuesta": "incremental",
+      "resultado": "falsa",
+      "evidencia": "simulate.ts l. 862 a 866 y 896; `relayTurn` tiene una sola llamada (l. 5115), dentro de `advance`, que corre para el pelotón (l. 7753), los escapados (l. 7762) y los descolgados (l. 7857); `equiposDe` (l. 2683 a 2690) no distingue grupos."
+    },
+    {
+      "afirmacion": "La condición de `refuseRelayTeams` es que un corredor del equipo rechazado vaya en su grupo (§4.4).",
+      "propuesta": "jugador",
+      "resultado": "cierta",
+      "evidencia": "simulate.ts l. 862 a 866, y el comentario de l. 857 a 861."
+    },
+    {
+      "afirmacion": "L3: docs/balance.md tiene una cabecera `## v<engine>` por nota (§3.4).",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "Hay tres `## v90` (docs/balance.md l. 17672, 17741 y 17860) y una `## v91` (l. 17909). Las cifras de su nota de ejemplo sí están en la sección: `145 s`, `6,3` y `21,6`."
+    },
+    {
+      "afirmacion": "La línea tiene caché de decodificada (§4.7).",
+      "propuesta": "incremental",
+      "resultado": "cierta",
+      "evidencia": "packages/db/src/timelines.ts l. 594 a 638, un LRU por proceso. Las órdenes, en cambio, se leen hoy cargando `stage_snapshots.input` entero (packages/db/src/raceReport.ts l. 161 a 172)."
+    },
+    {
+      "afirmacion": "`engine-notes` es `safe` con N y «responde igual antes y después de `runVeiled`» (§8, §11).",
+      "propuesta": "jugador",
+      "resultado": "a medias",
+      "evidencia": "Deducido, no ejecutado: su `affected` lista hojas «solo de etapas sin correr»; si eso se mira en las tablas de etapas, la respuesta cambia al correrse la etapa velada, que es lo que B1b prohíbe (mapa 02 §6). Vale si se calcula con el calendario y el día de juego."
+    },
+    {
+      "afirmacion": "Los tests del catálogo corren «sobre las etapas congeladas» (§11).",
+      "propuesta": "las dos",
+      "resultado": "a medias",
+      "evidencia": "apps/api/src/__fixtures__/broadcast/ guarda por etapa `acta`, `events`, `i1`, `radio`, `timeline` y `voz`: ni parte, ni resultados, ni entrada con órdenes. Las frases del parte y el cruce piden un mundo de prueba, como el de medir.mjs."
+    }
+  ],
+  "duenio": [
+    {
+      "decision": "El arreglo que cambia lo que hace una orden (como la v72 o la v91), con el mundo abierto",
+      "de_quien": "dueño",
+      "opciones": [
+        "entra cuando esté, con su nota y un día real de aviso",
+        "además espera a un día sin vueltas a medias: hasta 11,75 días reales (medido)",
+        "espera al cambio de temporada: hasta 91 días reales"
+      ],
+      "defecto": "entra cuando esté, con su nota y un día real de aviso"
+    },
+    {
+      "decision": "El hecho que pasa del mundo de pruebas al abierto",
+      "de_quien": "dueño",
+      "opciones": [
+        "el PR del reinicio de apertura (las dos propuestas)",
+        "la primera cuenta aprobada que no sea suya",
+        "una fecha"
+      ],
+      "defecto": "el PR del reinicio de apertura"
+    },
+    {
+      "decision": "La antelación de un cambio que espera al cambio de temporada",
+      "de_quien": "dueño",
+      "opciones": ["14 días de juego", "28 días de juego", "56 días de juego"],
+      "defecto": "28 días de juego (7 reales): las dos coinciden"
+    },
+    {
+      "decision": "Pedir el gancho al motor y enseñar las piernas del día",
+      "de_quien": "dueño",
+      "opciones": ["palabra y cifra", "solo palabra", "no enseñarlas"],
+      "defecto": "pedirlo en su PR aparte, con campo propio (I-motor-coste-06), y enseñar palabra y cifra"
+    },
+    {
+      "decision": "Cómo se entera el jugador de una nota",
+      "de_quien": "dueño",
+      "opciones": [
+        "página y aviso en la portada",
+        "además el aviso del navegador para lo anunciado y para el arreglo que toca sus órdenes",
+        "además una noticia"
+      ],
+      "defecto": "página y portada; el aviso del navegador, en su PR opcional"
+    },
+    {
+      "decision": "Qué es perder para quien corre para otro",
+      "de_quien": "dueño",
+      "opciones": ["contra el ganador de la etapa, más una frase de su hombre", "contra su hombre"],
+      "defecto": "contra el ganador: una sola regla y un solo test"
+    },
+    {
+      "decision": "Compensar a quien un cambio perjudica",
+      "de_quien": "dueño",
+      "opciones": ["no", "que lo decida E7 caso a caso"],
+      "defecto": "no: las dos coinciden"
+    },
+    {
+      "decision": "«Leído», por aparato o por cuenta",
+      "de_quien": "síntesis",
+      "opciones": ["`localStorage`", "la columna `users.notes_seen`"],
+      "defecto": "`localStorage`: la columna sería la única migración que quedaría"
+    },
+    {
+      "decision": "De quién era la orden",
+      "de_quien": "síntesis",
+      "opciones": ["la forma del snapshot (clave `effort`)", "la columna `orders_from`"],
+      "defecto": "la forma del snapshot, con un test que la fije y tres valores (O-motor-coste-11)"
+    },
+    {
+      "decision": "La clase del momento y la puerta de la ruta",
+      "de_quien": "síntesis",
+      "opciones": [
+        "por relojes y con puerta (`jugador`)",
+        "por origen del grupo y con 404 único (`incremental`)"
+      ],
+      "defecto": "las de `jugador` (I-motor-coste-01 e I-motor-coste-09)"
+    },
+    {
+      "decision": "Dónde vive el candado y qué cubre la huella",
+      "de_quien": "síntesis",
+      "opciones": [
+        "en `apps/api` o en `packages/engine`",
+        "por carpeta o por lo que el tick importa"
+      ],
+      "defecto": "en `apps/api`, y por lo que el tick importa"
+    },
+    {
+      "decision": "El pasado",
+      "de_quien": "síntesis",
+      "opciones": [
+        "ninguna nota hacia atrás y una línea base (las dos propuestas)",
+        "26 notas hacia atrás"
+      ],
+      "defecto": "ninguna nota hacia atrás, y la línea base"
+    }
+  ]
+}
