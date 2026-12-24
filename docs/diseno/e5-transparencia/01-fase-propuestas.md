@@ -134,9 +134,9 @@ la del enlace de `Watch`, está en el punto 5):
     las órdenes dijo que «el resultado es casi lo mismo ponga lo que ponga ahí». Y cuando la crónica
     le dio un porqué falso sobre su propio corredor, lo cazó porque conocía el hecho ([DUEÑO 11]): una
     frase de la explicación que diga más que su dato la va a cazar igual.
-23. **Para él, entender una etapa es verla** (mapa 03, [DUEÑO 20] y [DUEÑO 21]): retiró la `Race
-Radio` y la crónica («ya los puedes tirar a la basura») y lo que espera es «CASI ver un video de
-    la etapa». Un dato que falta lo lee como un fallo ([DUEÑO 15]). Y separa él mismo lo que pasa en
+23. **Para él, entender una etapa es verla** (mapa 03, [DUEÑO 20] y [DUEÑO 21]): retiró la
+    `Race Radio` y la crónica («ya los puedes tirar a la basura») y lo que espera es «CASI ver un
+    video de la etapa». Un dato que falta lo lee como un fallo ([DUEÑO 15]). Y separa él mismo lo que pasa en
     la carrera de cómo se cuenta: «si lo que hace el motor está bien ahí, no cambies el motor, cambia
     el race radio» ([DUEÑO 7]).
 24. **La tasa base de las notas** (mapa 03 §3.2): de la v66 a la v91 son 26 números en 19 subidas de
@@ -156,8 +156,8 @@ Radio` y la crónica («ya los puedes tirar a la basura») y lo que espera es «
     `ENGINE_VERSION` se deja fuera esos nueve.
 26. **Hay una regla escrita antes y un precedente en el código** (mapa 03, [DOC 6], [DOC 15], C1 y
     C14). La regla es el paso 47 del plan fundacional: «parches semanales que solo tocan constantes y
-    UI (jamás el contrato del motor a mitad de temporada), notas de parche públicas» (`MVP.md` l.
-    180); choca con la aceptada, porque las constantes son justo lo que calibra un atributo. El
+    UI (jamás el contrato del motor a mitad de temporada), notas de parche públicas» (`MVP.md`
+    l. 180); choca con la aceptada, porque las constantes son justo lo que calibra un atributo. El
     precedente es la v87, el único cambio que entró con regla: las carreras de los diez días de juego
     siguientes conservaron el recorrido viejo (`packages/db/src/transicionE1.ts` l. 78). La práctica
     de septiembre fue más cuidadosa que «todo entra cuando esté».
