@@ -128,11 +128,23 @@ duplica**.
    discrepa con tres datos y propone la regla como «un seguro barato» (l. 355 a 376).
 6. **El dueño era el único jugador** el 10 de octubre («El dueño es hoy el único jugador»,
    `docs/diseno/e2-retransmision/implementacion.md` l. 17) y el 19 de noviembre
-   (`docs/diseno/e4-cuenta/00-encargo.md` l. 309 a 310). Desde E4 las cuentas nuevas las aprueba un
-   administrador por tandas. Si hoy hay más jugadores se le preguntó al dueño, que aceptó seguir con
+   (`docs/diseno/e4-cuenta/00-encargo.md` l. 309 a 310). Esas dos frases son de documentos. Con sus
+   palabras lo dijo el 22 de octubre: «y si lo hay ahora mismo puedes borrar, no hay jugadores aun
+   salvo yo» (`docs/diseno/e3-visual/00-encargo.md` l. 369 a 370; mapa 03, [DUEÑO 24]). Desde E4 las
+   cuentas nuevas las aprueba un administrador por tandas. Si hoy hay más jugadores se le preguntó al dueño, que aceptó seguir con
    la hipótesis de que sigue siendo el único (§9.1, punto 1).
-7. **El mundo de producción se reinicia antes del lanzamiento** (`docs/ops.md` l. 328 a 329). El
-   dueño aceptó seguir con la hipótesis de que sigue previsto (§9.1, punto 1).
+7. **El mundo de hoy ya nació de un reinicio, y los documentos anuncian más.** La frase «El mundo de
+   producción se reinicia antes del lanzamiento» (`docs/ops.md` l. 328 a 329) se escribió el 26 de
+   septiembre de 2026, seis días antes del reinicio que ya se hizo: el 2 de octubre el mundo de
+   producción se borró entero y empezó uno nuevo (`docs/ops.md` l. 409). Lo que apunta a otro
+   reinicio es `docs/agenda.md` l. 35 (un reset «al pasar de pruebas a juego de verdad», atribuido al
+   dueño sin comillas) y `docs/retransmision.md` l. 3 («el dueño anuncia más reinicios»). No hay
+   frase textual suya ni fecha (mapa 03, [DOC 3] y [DOC 16]). El dueño aceptó seguir con la hipótesis
+   de que sigue previsto (§9.1, punto 1).
+8. **Hay una regla escrita antes, que nadie citaba**: el paso 47 del plan fundacional, «parches
+   semanales que solo tocan constantes y UI (jamás el contrato del motor a mitad de temporada), notas
+   de parche públicas» (`MVP.md` l. 180). Choca con la regla aceptada el 23 de diciembre, porque las
+   constantes son justo lo que calibra un atributo (mapa 03, [DOC 6] y C1).
 
 ### 2.5 Producción hoy
 
@@ -166,6 +178,13 @@ Los mapas 01 y 02 desmintieron o matizaron trece afirmaciones de este §2 (cada 
 punto 8 de su resumen, con las líneas que este fichero tenía en el commit `5dc4a3f`). El orquestador
 las comprobó y están ya corregidas arriba, cada una con su mapa. **Donde este fichero y un mapa se
 contradigan, vale el mapa.**
+
+El mapa 03 (el corpus) corrigió cuatro cosas más, ya escritas en su sitio: el reinicio pendiente se
+apoyaba en una frase anterior al reinicio que ya se hizo (§2.4, punto 7); que el dueño era el único
+jugador tiene también una frase suya (§2.4, punto 6); faltaba la regla del plan fundacional (§2.4,
+punto 8); y la regla por clases tiene que decir qué pasa con el cambio que encaja en dos clases a la
+vez, no solo con el que no encaja en ninguna (§9.1, punto 2). El mapa 03 cita las líneas de este
+fichero tal como estaban en el commit `b6df331`.
 
 ## 3. Las preguntas que el diseño tiene que contestar
 
@@ -350,7 +369,9 @@ de este fichero:
    vale un atributo o una orden entra solo en el cambio de temporada, avisado antes. Mientras el
    mundo sea de pruebas, todo entra cuando esté, con su nota.» El diseño tiene que convertirlo en
    clases con un criterio que un test o una persona puedan comprobar, decir quién decide la clase de
-   un cambio y qué pasa con el que no encaja en ninguna.
+   un cambio y qué pasa con el que no encaja en ninguna y con el que encaja en las dos. No es un caso
+   raro: de las 26 versiones que van de la v66 a la v91, doce no caen en ninguna de las dos clases y
+   tres (la v72, la v90 y la v91) caen en las dos (mapa 03 §3.2).
 3. **E5 puede pedir al motor que guarde algo más, solo observando**, sin cambiar ninguna carrera ni
    subir la versión, como hizo E2 con sus tres ganchos, con dos condiciones: **solo si los mapas
    demuestran que lo guardado no basta** para decir el porqué, y **en un PR aparte**.

@@ -1,10 +1,9 @@
 # E5 · Estado del proceso de diseño
 
-Estado: **fase 1 casi hecha**, el 23 de diciembre de 2026 por la noche. Los mapas 01 y 02 están
-escritos y revisados; el mapa 03 (el corpus) está en marcha en su segundo intento, porque el primero
-se cortó a los cinco minutos por el límite de uso de la cuenta. El dueño contestó las cuatro
-preguntas de la fase 0 con «Usar recomendaciones» (`00-encargo.md` §9.1), así que la fase 2 se lanza
-en cuanto acabe el mapa 03 y se revise.
+Estado: **fase 1 hecha, fases 2 y 3 en marcha**, el 24 de diciembre de 2026. Los tres mapas están
+escritos y revisados, y el brief está corregido con ellos. Las dos propuestas y los dos jueces corren
+en un solo flujo, un agente a la vez. El dueño contestó las cuatro preguntas de la fase 0 con «Usar
+recomendaciones» y una quinta con un sí (`00-encargo.md` §9), y pidió no parar entre fases.
 
 Empezado el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»: E2 en producción y
 encendido, E3 implementado, E4 implementado salvo su PR 15, y el motor v91). El documento final será
@@ -60,34 +59,57 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
     quien no ha entrado (mapa 02 §8).
   - El cambio de temporada cae en un hueco de 64 días de juego sin carreras, 16 reales, y ninguna
     carrera cruza (mapa 01 §7).
-- **El brief, corregido con los mapas**: trece afirmaciones de su §2 (`00-encargo.md` §2.7).
+- **Fase 1, mapa 03** (23 y 24 de diciembre): `mapas/03-corpus.md`, con 27 citas textuales del
+  dueño, 20 de documentos, la serie de la v66 a la v91 fila a fila y 14 contradicciones. A su agente
+  lo cortó el límite de uso a las 21:50 UTC del 23, con el fichero ya entero y a media comprobación
+  final. El orquestador terminó la revisión: las 252 comprobaciones de cita que el agente dejó
+  escritas (251 cuadran, y la otra era una línea corrida, ya corregida) y 16 propias contra los
+  ficheros y contra git. Corrigió además una frase de su §3.2 que confundía dos cuentas de doce. Lo
+  que cambia:
+  - El dueño solo ha dicho una frase sobre la regla, y es una objeción: «El motor no debe cambiar
+    tanto una vez que el juego lo consideremos acabado, testeado, y hagamos el reset.» Las notas y el
+    «por qué perdí» nacen en la agenda, no en una petición suya (mapa 03 §1 y §5).
+  - Lo que sí ha pedido con sus palabras es entender lo que hizo su corredor: «algo habrá hecho, digo
+    yo» (mapa 03, [DUEÑO 9] a [DUEÑO 17]).
+  - La regla por clases no cubre la serie real: de las 26 versiones que van de la v66 a la v91, doce
+    no caen en ninguna de sus dos clases y tres caen en las dos (mapa 03 §3.2).
+  - El número de versión no mide lo que el jugador nota: nueve cambios que se ven no lo subieron
+    (mapa 03 §3.3).
+  - El mundo de hoy nació de un reinicio, el del 2 de octubre, y `Terms` no avisa de que el motor
+    cambia (mapa 03, [DOC 16] y [DOC 18]).
+- **El brief, corregido con los mapas**: trece afirmaciones de su §2 con los mapas 01 y 02, y cuatro
+  cosas más con el 03 (`00-encargo.md` §2.7).
+- **Las instrucciones de las propuestas, completas**: `01-fase-propuestas.md` lleva ya los 28 hechos
+  que salen de las respuestas del dueño y de los tres mapas.
 - El entorno: un clon de `8e2eb4e` en `<scratchpad>/repo`, con `pnpm install --frozen-lockfile` y
   `pnpm exec tsc -b` hechos, y un test del motor en verde.
 
 ## Lo que queda
 
-1. **Fase 1**: acabar y revisar `mapas/03-corpus.md`.
-2. **Fase 2**: dos propuestas independientes. Las lentes: `jugador` (parte de lo que el jugador lee,
+1. **Fase 2**: dos propuestas independientes. Las lentes: `jugador` (parte de lo que el jugador lee,
    entiende y puede comprobar) e `incremental` (parte de lo ya guardado y del menor cambio de
    código). Sus instrucciones están en `01-fase-propuestas.md`.
-3. **Fase 3**: dos jueces (el motor y el coste; la cobertura y la fidelidad al dueño).
-4. **Fase 4**: la síntesis, con un arquitecto (veredicto, glosario, decisiones `D-nn` y esqueleto) y
+2. **Fase 3**: dos jueces (el motor y el coste; la cobertura y la fidelidad al dueño).
+3. **Fase 4**: la síntesis, con un arquitecto (veredicto, glosario, decisiones `D-nn` y esqueleto) y
    un redactor.
-5. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
+4. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
    un corrector y un auditor.
-6. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
+5. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
 
 ## El coste, medido
 
-| Agente                  | Tokens  | Llamadas a herramientas | Minutos |
-| ----------------------- | ------- | ----------------------- | ------- |
-| mapa 01                 | 335.075 | 460                     | 102     |
-| mapa 02                 | 341.702 | 376                     | 63      |
-| mapa 03, primer intento | 144.362 | 47                      | 5       |
+| Agente                   | Tokens  | Llamadas a herramientas | Minutos |
+| ------------------------ | ------- | ----------------------- | ------- |
+| mapa 01                  | 335.075 | 460                     | 102     |
+| mapa 02                  | 341.702 | 376                     | 63      |
+| mapa 03, primer intento  | 144.362 | 47                      | 5       |
+| mapa 03, segundo intento | 329.187 | 182                     | 38      |
 
 El primer intento del mapa 03 se perdió: la cuenta llegó a su límite de uso de cinco horas a las
-19:21 UTC y el límite se levantó a las 20:50 UTC. En una ventana de cinco horas caben la fase 0 y dos
-agentes y medio. Quedan once agentes.
+19:21 UTC del 23 de diciembre y el límite se levantó a las 20:50 UTC. Al segundo intento lo cortó
+otro límite, el de uso del modelo, a las 21:50 UTC, cuarenta minutos después de abrirse la ventana
+nueva; ese se repuso a las 12:00 UTC del 24. Esta vez no se perdió nada, porque el fichero ya estaba
+entero. Quedan diez agentes.
 
 ## Decisiones del proceso
 
@@ -105,6 +127,9 @@ main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde enton
   fichero pronto y lo va guardando, y sus instrucciones dicen que, si el fichero ya existe al
   empezar, es de un intento suyo anterior y se continúa desde él. Cada fase es un flujo que se puede
   relanzar desde el agente que se cortó.
+- **Hay dos límites de uso y una comprobación programada para cada uno.** El de cinco horas y el del
+  modelo, que se repone a las 12:00 UTC. Una comprobación que salta con el límite puesto no despierta
+  al orquestador, así que se programan para después de cada hora de reposición.
 - **El dueño pidió no parar entre fases** (23 de diciembre, textual: «Cuando acabe eso sigue con lo
   siguiente, no pares por favor hasta llegar al límite»). Las fases se encadenan sin preguntarle, con
   los valores por defecto, y lo que sea decisión suya queda escrito en el documento final.

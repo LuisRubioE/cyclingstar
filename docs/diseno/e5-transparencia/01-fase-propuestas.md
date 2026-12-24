@@ -123,7 +123,55 @@ la del enlace de `Watch`, está en el punto 5):
     la identidad 58 de 58 medida a mano, y cada push que toca `packages/engine/` cuesta unos 86
     minutos de runner y 19 de reloj en el CI.
 
-<!-- MAPA-03 -->
+21. **El dueño solo ha dicho una frase sobre la regla, y es una objeción**: «El motor no debe cambiar
+    tanto una vez que el juego lo consideremos acabado, testeado, y hagamos el reset.»
+    (`docs/agenda.md` l. 353 a 354, 14 de septiembre de 2026). Ni las notas de versión ni el «por qué
+    perdí» son peticiones suyas con esas palabras: nacen en la agenda (mapa 03 §1, [DUEÑO 1], y §5).
+    El diseño no le atribuye lo que no dijo.
+22. **Lo que sí ha pedido con sus palabras es entender lo que hizo su corredor** (mapa 03, [DUEÑO 9]
+    a [DUEÑO 17]). Dio una orden, vio el gasto y no vio el hecho: «no hay ni una sola mención en el
+    journal ni en la race radio… pero consumió un montón de energía; algo habrá hecho, digo yo». De
+    las órdenes dijo que «el resultado es casi lo mismo ponga lo que ponga ahí». Y cuando la crónica
+    le dio un porqué falso sobre su propio corredor, lo cazó porque conocía el hecho ([DUEÑO 11]): una
+    frase de la explicación que diga más que su dato la va a cazar igual.
+23. **Para él, entender una etapa es verla** (mapa 03, [DUEÑO 20] y [DUEÑO 21]): retiró la `Race
+Radio` y la crónica («ya los puedes tirar a la basura») y lo que espera es «CASI ver un video de
+    la etapa». Un dato que falta lo lee como un fallo ([DUEÑO 15]). Y separa él mismo lo que pasa en
+    la carrera de cómo se cuenta: «si lo que hace el motor está bien ahí, no cambies el motor, cambia
+    el race radio» ([DUEÑO 7]).
+24. **La tasa base de las notas** (mapa 03 §3.2): de la v66 a la v91 son 26 números en 19 subidas de
+    `main` en veinte días, así que una nota por subida habrían sido 19 notas en veinte días; y desde
+    el 2 de octubre, ninguna en 81 días. Con la regla aceptada: nueve son arreglos de defectos y siete
+    cambian lo que vale un atributo o una orden, y esas dos cuentas se pisan (la v72 y la v91 están en
+    las dos, y la v90 trae en un mismo número una recalibración y varios defectos). Doce no son ni lo
+    uno ni lo otro: cinco cambian cómo corre el pelotón (entre ellas la v81, la mayor de la serie, que
+    encendió cinco capas de una vez por orden del dueño), tres cambian los recorridos, dos solo el
+    relato y dos no tenían efecto el día que entraron. La regla tiene que decir qué pasa con las doce
+    y con las tres.
+25. **El número de versión no mide lo que el jugador nota** (mapa 03 §3.2, §3.3, C5 y C10): siete
+    números no fueron nunca el valor de `ENGINE_VERSION`, las cabeceras de la bitácora no coinciden
+    con ese valor en un tramo, el criterio de qué sube la versión ha cambiado con el tiempo, y nueve
+    cambios que un jugador habría notado no subieron nada (entre ellos el reinicio del mundo, la
+    retirada de la radio y la migración que bajó a los bots). Una nota atada solo a la subida de
+    `ENGINE_VERSION` se deja fuera esos nueve.
+26. **Hay una regla escrita antes y un precedente en el código** (mapa 03, [DOC 6], [DOC 15], C1 y
+    C14). La regla es el paso 47 del plan fundacional: «parches semanales que solo tocan constantes y
+    UI (jamás el contrato del motor a mitad de temporada), notas de parche públicas» (`MVP.md` l.
+    180); choca con la aceptada, porque las constantes son justo lo que calibra un atributo. El
+    precedente es la v87, el único cambio que entró con regla: las carreras de los diez días de juego
+    siguientes conservaron el recorrido viejo (`packages/db/src/transicionE1.ts` l. 78). La práctica
+    de septiembre fue más cuidadosa que «todo entra cuando esté».
+27. **El mundo de hoy nació de un reinicio (2 de octubre de 2026) y los documentos anuncian más**, sin
+    fecha y sin frase textual del dueño; tampoco hay fecha de la beta ni del lanzamiento (mapa 03,
+    [DOC 16] y §5). `Terms` no avisa de que el motor cambia ni de que el mundo se reinicia, y ese
+    aviso sigue como tarea para la beta (`docs/encargos.md` l. 801 a 802; mapa 03, [DOC 18] y C11).
+    Los jugadores llegarán por tandas pequeñas ([DUEÑO 25]), y a ninguno se le puede avisar por
+    correo ([DUEÑO 22]).
+28. **Lo que el dueño no ha dicho** (mapa 03 §5, nueve puntos) son las decisiones del dueño de este
+    diseño, cada una con su valor por defecto: cómo y dónde se leen las notas, qué es perder para
+    quien corre de gregario, si se compensa a quien un cambio perjudica, cuál es el último reinicio,
+    quién decide la clase de un cambio, con cuánta antelación se avisa, si hay notas hacia atrás, si
+    el jugador con sesión ve la versión y qué se le dice a un probador del reinicio.
 
 ## Estructura obligatoria (misma numeración en las dos, para que los jueces crucen)
 
