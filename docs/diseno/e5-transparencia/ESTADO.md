@@ -221,9 +221,13 @@ main`), cuando el dueño pidió clonar el repositorio en la sesión. Desde enton
   fichero pronto y lo va guardando, y sus instrucciones dicen que, si el fichero ya existe al
   empezar, es de un intento suyo anterior y se continúa desde él. Cada fase es un flujo que se puede
   relanzar desde el agente que se cortó.
-- **Hay dos límites de uso y una comprobación programada para cada uno.** El de cinco horas y el del
-  modelo, que se repone a las 12:00 UTC. Una comprobación que salta con el límite puesto no despierta
-  al orquestador, así que se programan para después de cada hora de reposición.
+- **Hay dos límites de uso, y tras un corte no se retoma solo.** El de cinco horas, cuya ventana empieza
+  con el primer uso tras la reposición, y el del modelo, que se repone a las 12:00 UTC. Hasta el 25
+  de diciembre el orquestador dejaba una comprobación programada tras cada reposición, para relanzar
+  el flujo cortado. Ese día el dueño pidió lo contrario, textual: «A partir de ahora si el límite de
+  uso te corta, no retomes hasta que yo te lo pida expresamente». Se borraron las tres comprobaciones
+  que quedaban. Un flujo cortado se relanza desde el agente que se cortó, y solo cuando el dueño lo
+  pida.
 - **El dueño pidió no parar entre fases** (23 de diciembre, textual: «Cuando acabe eso sigue con lo
   siguiente, no pares por favor hasta llegar al límite»). Las fases se encadenan sin preguntarle, con
   los valores por defecto, y lo que sea decisión suya queda escrito en el documento final.
