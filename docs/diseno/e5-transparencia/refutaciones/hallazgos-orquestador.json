@@ -1,0 +1,90 @@
+[
+  {
+    "id": "Rorquestador-000",
+    "seccion": "§3.7, §4.4, §9, §10, §11 y §15",
+    "gravedad": "baja",
+    "que": "Lo que el orquestador ya abrió contra el código y aguanta. No es un defecto: va aquí para que nadie lo repita. (1) El origen de la orden (D-26) se puede leer de la forma del snapshot: con hoja la orden lleva siempre `effort` y sin hoja nunca, y una orden automática nunca tiene el papel `libre`, así que no se confunde con la orden por defecto. (2) Los valores y las líneas de las diez constantes que §10 copia del motor son los de hoy. (3) Las diecisiete reglas de base dan dieciséis grupos y veinte apariciones, como dice §9.2. (4) Las etiquetas de pantalla que citan las notas y el cruce existen letra por letra. (5) Los sucesos `attack_reeled`, `bridge_failed` y `move_merge` nombran a quien dice la fila S2. (6) Las citas de fichero y línea de §9 a §16 que el orquestador abrió (unas sesenta) son ciertas. (7) Los cerillos: los cuatro sitios donde el motor resta uno son aguantar la rueda en un tramo de adoquín o una bajada (nunca en una subida y nunca con `Conservative`), un ataque que no abre hueco, el movimiento que sale (quien ataca y quien salta a su rueda) y el tren del sprinter en el lanzamiento.",
+    "evidencia": "(1) `packages/db/src/schema.ts` l. 777 (`effort` es `notNull`); `packages/db/src/stageRun.ts` l. 213 a 237; `packages/engine/src/world/autoOrders.ts` l. 114 a 116 y l. 120 (ningún `effort`; solo escribe papeles distintos de `libre`). (2) `packages/engine/src/constants.ts` l. 853, 3151 a 3153, 4064, 4097, 4345, 4352, 5512, 6059 y 6215. (3) la tabla de §3.7, contada. (4) `apps/web/src/domain/labels.ts` y `apps/web/src/pages/RaceOrders.tsx`. (5) `packages/engine/src/stage/simulate.ts` l. 8682, 8742 a 8767 y 8980 a 8991. (7) `packages/engine/src/stage/simulate.ts` l. 6040 a 6048 con sus dos llamadas (l. 6213, sin cerillo, en la subida; l. 6227, con cerillo), l. 7248, l. 7289 y l. 7687.",
+    "arreglo": "Ninguno en el texto de las secciones, salvo dos retoques: en §13, el punto de los cerillos sale de lo no comprobado; y en §15, punto 4, la frase `each attack and each surge to hold a wheel spends one.` se queda como está: es cierta como lista de en qué se gasta, y calla el tren del sprinter."
+  },
+  {
+    "id": "Rorquestador-001",
+    "seccion": "§4.3 (P7), §4.4 (K21 a K26), §4.2 (las filas `sprint` y `climb` del hilo), §7 y §8.2",
+    "gravedad": "alta",
+    "que": "Los «sprint points» del borrador mezclan dos cosas. `puntosVolante` de `stage_results` es la suma de los puntos de las metas volantes y de los puntos de la línea de meta, que se dan a los catorce primeros de toda etapa. Con eso: K25 dice de esos puntos `You took {p} sprint points without this order: when nobody in the front group is told to contest, everyone in it does.`, y es falso para cualquiera de los catorce primeros con la casilla apagada; K22 da `Acted` a quien solo puntuó en la meta; K23 no sale para uno de los catorce primeros que disputó una volante sin puntuar; y P7 los llama `sprint points` sin distinguir. Además K22 y K26 se apoyan en «las líneas del acta que le nombran», y el suceso de una pancarta solo nombra a su ganador: quien puntuó segundo no sale en el acta.",
+    "evidencia": "`packages/engine/src/stage/simulate.ts` l. 10017 a 10021 (`s.sprintPts += STAGE.finishPoints[idx] ?? 0`) y l. 10029 (`puntosVolante: s.sprintPts`); `packages/engine/src/constants.ts` l. 5152 (`sprintPoints`, ocho puestos) y l. 5155 (`finishPoints`, catorce puestos); el suceso de la pancarta solo lleva al primero (`simulate.ts` l. 9397 a 9401). El dato exacto, pancarta a pancarta, ya se guarda y ningún mapa, propuesta ni juicio lo usa: `banners` en la línea guardada (`packages/shared/src/broadcast/timeline.ts` l. 171 a 186 y l. 383: por cada pancarta disputada, `kind`, `km`, `cat`, `name`, `revealS` y `order`, los que puntúan en su orden con sus puntos; `packages/shared/src/broadcast/codec.ts` l. 106 a 112).",
+    "arreglo": "(1) Con línea, K21 a K23 y K25, y las filas `sprint` del hilo, salen de `banners` con `kind` `meta_volante`, pancarta a pancarta: si su grupo era el de cabeza en ese km lo dice la línea, y si puntuó y cuánto lo dice `order`. K22 y K25 cuentan solo los puntos de las volantes. (2) Lo mismo para las cimas con `kind` `cima`: K26 dice en qué cima y cuántos puntos, sin depender de que el acta le nombre. (3) P7 separa: los puntos de las volantes (la suma de sus pancartas) y los de la línea de meta (`puntosVolante` menos esa suma), cada uno con su nombre. Sin línea, P7 da el total con un nombre que no mienta (los puntos de la clasificación por puntos) y la fila de la casilla pasa a `unknown` con su frase (Rorquestador-003). (4) `stage_timelines.banners` entra en la tabla de §7 como dato leído, y lo que el contrato de §8.2 necesite para llevarlo va en `data`. (5) El readmitido tras el fuera de control pierde los puntos de la etapa (`simulate.ts` l. 9308 a 9312): lo que dice `banners` y lo que quedó en el resultado pueden diferir, y la frase lo dice o calla los puntos. (6) El test del constructor gana el caso que hoy fallaría: uno de los catorce primeros con la casilla apagada y sin puntos en ninguna volante no lee K25."
+  },
+  {
+    "id": "Rorquestador-002",
+    "seccion": "§3.7 (`base-summits`) y §4.4 (K27)",
+    "gravedad": "media",
+    "que": "Dos frases dicen más que el código. (a) `base-summits` dice `and contesting costs energy`: en una cima solo paga quien puntúa; en una meta volante sí pagan todos los que la disputan, y `base-sprints` lo dice bien. (b) K27, la fila de quien llevaba la casilla y no puntuó, dice `The first riders over each summit score, whichever group they are in.`: si alguien de la carrera lleva la casilla (y él la lleva), solo puntúan los que la llevan, en su orden de paso; quien corona primero sin la casilla no puntúa. En las etapas de montaña casi siempre hay alguien con ella, porque las órdenes automáticas se la ponen a líderes y cazaetapas.",
+    "evidencia": "`packages/engine/src/stage/simulate.ts` l. 9451 a 9462 (`interesados`, `disputan` y el coste después de `if (pts <= 0) return`) frente a l. 9381 a 9384 (la volante cobra a cada contendiente); `packages/engine/src/world/autoOrders.ts` l. 184, 221, 232 a 237 y 305 a 310.",
+    "arreglo": "`base-summits`: `A categorised summit is contested by the whole race, in the order the riders reach the top, whichever group they are in. Only the riders with \"Mountain (KOM) points\" ticked contest it, and each rider who scores pays for it in energy. If nobody in the race ticked it, the first riders over the top score.` K27: `This stage had {n} categorised summits. You took no mountain points. At a summit only the riders with this order score, in the order they cross it.` Y el caso `summit-whole-race` de §11 gana lo que hoy no mira: quien corona primero sin la casilla no puntúa cuando otro la lleva, y quien no puntúa no paga."
+  },
+  {
+    "id": "Rorquestador-003",
+    "seccion": "§4.4 y §4.5",
+    "gravedad": "media",
+    "que": "A la etapa sin línea le faltan frases. §4.5 dice «en el cruce, K14 donde hacía falta la línea», pero K14 es la frase de la cita (`The road of this stage was not saved, so where you were at km {c} cannot be checked.`). Las otras filas que leen la línea (K2, el hombre; K21 y K23, las metas volantes; K31 y K32, los equipos vetados; su `src` es `timeline` en §4.6) no tienen frase para ese caso, y sin ella o no dicen nada o dicen una negación que no sale de ningún dato.",
+    "evidencia": "`04-debrief.md` §4.4, las filas `targetRiderId`, `contestSprints` y `refuseRelayTeams`; §4.5, la fila «Sin línea»; §4.6, los `src` de las frases del cruce.",
+    "arreglo": "En las tres filas, sin línea, el estado es `unknown` con su frase: `The road of this stage was not saved, so how long you rode with {target} cannot be checked.` (la que propuso el redactor, aceptada); `The road of this stage was not saved, so where you were at each sprint cannot be checked.`; y `The road of this stage was not saved, so whether you shared a group with {teams} cannot be checked.` Cada una con su código en §G.12, su `src` `engine` sin `id` como K14, su fila en §4.5 y su caso en el test del constructor."
+  },
+  {
+    "id": "Rorquestador-004",
+    "seccion": "§8.1, §8.2, §8.4, §9.3 (punto 4) y §12 (PR 1)",
+    "gravedad": "media",
+    "que": "`report.debrief` cuelga de `report`, y `report` es la última etapa ACABADA, porque sale de `stage_results`. §8.1 dice que el `debrief` es «el de la última etapa conocida que su corredor EMPEZÓ». Las dos cosas no caben juntas: (a) dentro del `report` de una etapa viajaría el `debrief` de otra, si abandonó después; (b) quien no ha acabado ninguna etapa tiene `report` nulo y se queda sin `debrief` en la portada y en la ficha, justo el día que más falta hace; (c) la tarjeta y el panel pintarían el resultado de una etapa y la explicación de otra sin decirlo. El redactor lo vio y lo dejó escrito como duda.",
+    "evidencia": "`packages/db/src/raceReport.ts` l. 99 a 124 (la consulta parte de `stage_results`); `apps/api/src/routes/riders.ts` l. 337 a 357 (la ruta responde `{ report }` o `{ report, ready }`); `packages/shared/src/contracts.ts` l. 2070 a 2073 (`lastRaceResponseSchema`).",
+    "arreglo": "`debrief` va de HERMANO de `report` en `lastRaceResponseSchema`: `{ report, ready, debrief }`, opcional y nulo si no hay etapa empezada y conocida. Ya lleva su etapa (`stage`), así que la web sabe de cuál habla: la tarjeta `Last race` y el panel `Your last race` pintan la etapa del `debrief`, y los datos de `report` solo si son de esa misma etapa. La web de ayer lo ignora igual que ignoraba `report.debrief` (§8.4). El velo no cambia (`P` y `G`): la etapa del `debrief` se elige dentro del horizonte. Toca D-46, la fila de `last-race` de §8.1, el texto de §8.2 y §8.4, el punto 4 de §9.3, el estado «Quien no ha corrido todavía» de §9.4 y el PR 1 de §12."
+  },
+  {
+    "id": "Rorquestador-005",
+    "seccion": "§13 (dos filas y el punto 2 de la lista), §16 (DD-14), §3.4 y §5.5",
+    "gravedad": "media",
+    "que": "El borrador da por no comprobado qué impide hoy una fusión y qué dispara el despliegue. El orquestador lo comprobó el 25 de diciembre de 2026, con lecturas a la API de GitHub y con los ficheros del repositorio. (1) El repositorio es público. (2) `main` no tiene protección clásica y tiene un conjunto de reglas activo, «main protection», con solo dos: no borrarla y no reescribirla. Ningún check es obligatorio: un PR en rojo se puede fusionar. (3) Al ser público, una regla de checks obligatorios sí se aplica sin pagar: la nota de `MVP.md` que lo aplazaba por ser privado ya no vale, y DD-14 (a) es añadir esa regla al conjunto que ya existe. (4) El despliegue lo dispara la fusión en `main`, y `Wait for CI`, en Railway, salta el despliegue de un commit en rojo: es un ajuste del panel de Railway, no está en el repositorio y no se ha podido ver; consta en dos documentos. (5) El CI corre en cada PR y en cada `push` a `main`. Por eso L1 a L4, que son tests de la suite rápida, ponen en rojo el commit de `main` y, con `Wait for CI`, ese commit no se despliega: el candado no impide fusionar, pero sí impide desplegar. L5, el job `nota`, lee el cuerpo del PR y en un `push` no tiene qué leer: no protege el despliegue. (6) `web` y `tick` son dos servicios, cada uno con su build: durante un despliegue pueden correr commits distintos, y el día lo puede correr cualquiera de los dos. Lo que dice con qué versión corrió una etapa es `stage_snapshots.engine_version`.",
+    "evidencia": "GET `repos/LuisRubioE/cyclingstar` (`private: false`); GET `…/branches/main/protection` (404, «Branch not protected»); GET `…/rulesets` y `…/rulesets/20111868` (activo, sobre `refs/heads/main`, reglas `deletion` y `non_fast_forward`, sin excepciones). `MVP.md` l. 68 y l. 70; `docs/diseno/e3-visual/implementacion.md` l. 134; `.github/workflows/ci.yml` l. 3 a 7 y l. 109; `railway.json` y `railway.tick.json`; `README.md` l. 215 a 253.",
+    "arreglo": "§13: la fila «El candado avisa y no impide» dice lo comprobado: no impide fusionar; con `Wait for CI`, L1 a L4 impiden desplegar y L5 no. La fila «Un despliegue fuera de la ventana» dice que `web` y `tick` pueden correr commits distintos durante un despliegue, y que cada etapa guarda su versión. El punto 2 de la lista de lo no comprobado se queda solo con lo que sigue sin verse: el ajuste `Wait for CI` del panel de Railway. §16, DD-14: la razón del valor por defecto deja de ser que nadie lo ha podido comprobar y pasa a lo comprobado, con el paso concreto (una regla de checks obligatorios, con la suite rápida y el job `nota`, en el conjunto de reglas que `main` ya tiene), y sigue diciendo que hasta entonces rige (b). §3.4 y §5.5: donde digan que no se sabe si el CI impide fusionar, lo mismo."
+  },
+  {
+    "id": "Rorquestador-006",
+    "seccion": "§4.2, §4.3, §4.4 y §4.7",
+    "gravedad": "baja",
+    "que": "Tres textos que el redactor propuso para el glosario y que no usó como aprobados. El orquestador los acepta. (1) La primera columna del hilo para un puerto sin nombre. (2) A0 cuando la etapa tiene `why` (PR 11): con su segunda frase, A0 e Y1 se contradicen. (3) K17 y K18 (y K20, si su caso es el mismo) cuando la hoja, guardada por la API, lleva una forma de cita que el motor no lee y además un `triggerKm`: el motor corre con ese km, así que `Your rider raced as if \"When I go\" were blank.` es falsa ahí.",
+    "evidencia": "`04-debrief.md`, «Propuesto para el glosario»; `packages/engine/src/stage/simulate.ts` l. 1574 a 1578 (`citaDe`); `packages/engine/src/stage/citas.ts` l. 70 a 90; `apps/web/src/domain/raceOrdersEdit.ts` l. 18 a 24 (la pantalla no puede guardar esa hoja).",
+    "arreglo": "(1) `Summit · km {k}` si `label` es nulo. (2) Con `why`, A0 es `Nothing else is recorded around that kilometre: no mishap, no move, no climb.`, sin más. (3) En K17 y K18 la segunda frase va solo si la hoja no lleva `triggerKm`; con él va la primera sola, y la fila de `triggerKm` dice lo que pasó en ese km. Los tres, en su fila de §4 y en §G.12."
+  },
+  {
+    "id": "Rorquestador-007",
+    "seccion": "§6 y §9.4 (la fila «Otra versión del motor»)",
+    "gravedad": "baja",
+    "que": "§6 necesita un rótulo y tres variantes que el redactor propuso y no escribió como aprobados. Sin el rótulo, el punto 4 de §6 no tiene dónde leerse; sin las variantes, X7 dice `0 changes since then, 0 of them touching…` o `1 changes`, y en una crono habla de órdenes que el motor no leyó.",
+    "evidencia": "`06-encaje.md`, «Propuesto para el glosario»; §9.4, que solo da la forma general de X7.",
+    "arreglo": "El rótulo de una nota `season` en vigor con su temporada: `Season change · Season {n}`. X7 con `k` igual a 0: `Raced on engine v{n}. The engine is now v{m}: no listed changes since then.`; con `k` igual a 1, `1 change since then`; y en una crono, sin la cláusula de `j`: `Raced on engine v{n}. The engine is now v{m}: {k} changes since then.` En §6, en §9.4 y en §G.12."
+  },
+  {
+    "id": "Rorquestador-008",
+    "seccion": "§9.4 y §8.3",
+    "gravedad": "baja",
+    "que": "El estado «Etapa que su corredor no empezó, o que no existe (404)» pinta `Your rider did not start this stage.` también para una clave que no vale o un día que la carrera no tiene. De una etapa que no existe, esa frase dice un hecho que nadie ha leído de ningún dato.",
+    "evidencia": "`08-api.md` §8.3, puntos 1 y 4: los dos responden 404 y nada los distingue en la web.",
+    "arreglo": "Una frase cierta en los dos casos, `There is no debrief for this stage: it does not exist, or your rider did not start it.`; o que el 404 del punto 4 lleve un código y la web elija. Lo barato es la frase."
+  },
+  {
+    "id": "Rorquestador-009",
+    "seccion": "§3.5 y §9.2",
+    "gravedad": "baja",
+    "que": "El bloque `Your saved orders` lista hojas de carreras concretas y su enlace `Review orders` va a `/me/orders` a secas. La pantalla de órdenes ya sabe abrir una carrera por su clave.",
+    "evidencia": "`apps/web/src/domain/dashboard.ts` l. 89 (`/me/orders?race=${encodeURIComponent(raceKey)}`); `apps/web/src/pages/RaceOrders.tsx` l. 568 a 580.",
+    "arreglo": "`Review orders` enlaza a `/me/orders?race={raceKey}`, con el `raceKey` que cada hoja de `affected` ya lleva."
+  },
+  {
+    "id": "Rorquestador-010",
+    "seccion": "§3.2",
+    "gravedad": "baja",
+    "que": "El tipo `Lever` del registro usa `TriggerCond['kind']`, y `TriggerCond` no tiene ese campo: su discriminante es `at`. Tal como está, el bloque no compila. Las formas son seis (`km`, `climb`, `attack`, `gap`, `weather` y `sector`); el motor lee cuatro (`km`, `climb` y `sector` por su km, y `weather` al cumplirse), no lee `gap` ni `attack`, y la pantalla no ofrece `attack`: `base-when-i-go-kinds` lo dice bien.",
+    "evidencia": "`packages/shared/src/contracts.ts` l. 1505 a 1525 (`z.discriminatedUnion('at', …)`); `packages/engine/src/stage/citas.ts` l. 70 a 90; `packages/engine/src/stage/simulate.ts` l. 1664 y l. 3186 a 3191 (`weather`); ninguna lectura de `gap` ni de `attack` en `packages/engine/src/stage/`; `apps/web/src/domain/raceOrdersEdit.ts` l. 17 a 25.",
+    "arreglo": "En §3.2, `trigger:${TriggerCond['at']}`. Lo mismo en D-07 de `00-decisiones.md`, que el orquestador ya enmendó al pie de ese fichero."
+  }
+]

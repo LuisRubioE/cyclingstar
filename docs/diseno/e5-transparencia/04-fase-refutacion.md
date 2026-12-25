@@ -20,6 +20,12 @@ En modo ahorro, con **un agente a la vez**:
 "evidencia": "fichero l. n o la medida", "arreglo": "…" }`, y nada más. Sin hallazgos de estilo.
    El segundo no lee los hallazgos del primero.
 
+   Los dos leen además `refutaciones/hallazgos-orquestador.json`, lo que el orquestador encontró al
+   revisar el borrador contra el código antes de ensamblarlo, con el mismo esquema y los ids
+   `Rorquestador-nnn`. No lo repiten; si alguno les parece falso, lo dicen como un hallazgo propio.
+   El corrector lo aplica como los otros dos, y lee `borrador/dudas.md`, que dice qué hizo el
+   orquestador con cada duda que el redactor dejó escrita.
+
 2. **Un corrector** aplica los hallazgos en las secciones de `borrador/` y escribe
    `refutaciones/correcciones.json` (por hallazgo: aplicado, en parte o desestimado, con su porqué),
    incluida una pasada de coherencia entre secciones.

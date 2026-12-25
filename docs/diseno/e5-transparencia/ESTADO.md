@@ -1,12 +1,11 @@
 # E5 · Estado del proceso de diseño
 
-Estado: **fases 2 y 3 hechas, fase 4 en marcha**, el 24 de diciembre de 2026 por la noche. Las dos
-propuestas y los dos juicios están escritos y revisados. Los jueces no coinciden (uno da
-`incremental` por 36 a 33 y el otro `jugador` por 32 a 31) y, con la regla escrita de antemano,
-manda la suma: la base de la síntesis es `incremental`, por 67 a 65, con lo que el jugador lee
-traído de `jugador`. El arquitecto y el redactor corren desde la noche del 24, uno tras otro. El
-dueño contestó las cuatro preguntas de la fase 0 con «Usar recomendaciones» y una quinta con un sí
-(`00-encargo.md` §9), y pidió no parar entre fases.
+Estado: **fase 4 hecha, fases 5 y 6 en marcha**, el 25 de diciembre de 2026 por la mañana. La
+síntesis está escrita, revisada y ensamblada en `borrador/transparencia-v0.md`: diecisiete secciones
+y 1.136 líneas, sobre la base `incremental` (67 a 65 en la suma de los dos jueces) con lo que el
+jugador lee traído de `jugador`. Los dos refutadores, el corrector y el auditor corren desde la
+mañana del 25, uno tras otro. El dueño contestó las cuatro preguntas de la fase 0 con «Usar
+recomendaciones» y una quinta con un sí (`00-encargo.md` §9), y pidió no parar entre fases.
 
 Empezado el 23 de diciembre de 2026 sobre `8e2eb4e` (`main`, «E4 PR 19»: E2 en producción y
 encendido, E3 implementado, E4 implementado salvo su PR 15, y el motor v91). El documento final será
@@ -126,16 +125,47 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
   resumen); y las cifras de la v91 que daba el mapa 03 eran las de después del arreglo. Están en
   `00-encargo.md` §2.7. Las propuestas y los juicios citan las líneas de los mapas tal como estaban
   en el commit `919a3f2`.
+- **Fase 4, la síntesis** (24 y 25 de diciembre). El arquitecto dejó el veredicto
+  (`juicios/veredicto.json`: 36 injertos, 43 objeciones, 19 huecos, 20 contradicciones de hecho y 14
+  decisiones del dueño), el glosario, 54 decisiones `D-nn` y el esqueleto. El redactor escribió las
+  diecisiete secciones; el límite de uso lo cortó tras la séptima y terminó al relanzar el flujo,
+  sin perder nada. Lo que el diseño es:
+  - **Sin tablas, columnas ni migraciones** en el diseño base (PR 1 a 8). Las notas son un registro
+    tipado del repositorio, con un candado de cinco cierres, y nacen tres notas y diecisiete reglas
+    de base, «así corre hoy».
+  - **«Por qué perdí» es la página `Debrief`**, calculada al leer de cuatro tablas congeladas: seis
+    bloques, el punto de giro decidido por los relojes de grupo, el cruce de las once palancas con
+    cinco estados, y un recibo por frase que dice de qué registro sale y desde qué km verlo.
+  - **La regla es por clases**, con tres preguntas de sí o no, y «entrar en el cambio de temporada»
+    es desplegar dentro del hueco sin carreras. Mientras el mundo sea de pruebas, todo entra cuando
+    esté, con su nota.
+  - **Once PR**: ocho del diseño base (unos 12 días, estimados) y tres aparte (el enlace de `Watch`
+    a un km, el aviso del navegador y el gancho del motor).
+  - **Catorce decisiones del dueño**, DD-01 a DD-14, cada una con su valor por defecto.
+- **La revisión del orquestador** (25 de diciembre): las diecisiete secciones leídas enteras, unas
+  ciento veinte citas abiertas contra el código, y el ensamblado comprobado con
+  `borrador/comprobar.py` (cada fila de la tabla §B con su fichero, cada injerto, objeción y hueco
+  en el bloque de cierre de la sección a la que el esqueleto lo manda). Sus once hallazgos van al
+  corrector en `refutaciones/hallazgos-orquestador.json`, y lo que hizo con cada duda del redactor,
+  en `borrador/dudas.md`. Lo principal:
+  - **Los puntos del sprint mezclan dos cosas** (grave). El resultado guarda juntos los puntos de
+    las metas volantes y los de la línea de meta, y cuatro frases del cruce se los atribuían a la
+    casilla `Points-jersey sprints`. El dato exacto, pancarta a pancarta, ya se guarda en la línea
+    de la etapa y nadie lo usaba.
+  - **Qué impide hoy fusionar y qué despliega**, que los mapas no habían podido comprobar: `main`
+    solo tiene las reglas de no borrar y no reescribir, así que un PR en rojo se puede fusionar; el
+    repositorio es público, así que una regla de checks obligatorios sí se aplicaría; y Railway
+    despliega al fusionar y, con `Wait for CI`, salta un commit en rojo.
+  - `debrief` colgaba de la última etapa acabada y tenía que hablar de la última empezada; en una
+    cima solo paga quien puntúa; y a la etapa sin línea le faltaban tres frases.
 - El entorno: un clon de `8e2eb4e` en `<scratchpad>/repo`, con `pnpm install --frozen-lockfile` y
   `pnpm exec tsc -b` hechos, y un test del motor en verde.
 
 ## Lo que queda
 
-1. **Fase 4**: la síntesis sobre `incremental`, con un arquitecto (veredicto, glosario, decisiones
-   `D-nn` y esqueleto) y un redactor. En marcha.
-2. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
-   un corrector y un auditor.
-3. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
+1. **Fases 5 y 6**: dos refutadores (contra el motor y el código; por cobertura y contra el dueño),
+   un corrector y un auditor. En marcha.
+2. **Fase 7**: la cabecera, el ensamblado en `docs/transparencia.md` y el PR en borrador.
 
 ## El coste, medido
 
@@ -149,6 +179,8 @@ rama `claude/charming-mendel-7mr051`, para poder retomar el trabajo si la sesió
 | propuesta `incremental`                               | 337.026 | 102                     | 51      |
 | juez `motor-coste`                                    | 229.992 | 82                      | 33      |
 | juez `cobertura`                                      | 339.518 | 101                     | 40      |
+| arquitecto, y 24 minutos del redactor                 | 513.819 | 312                     | 111     |
+| redactor, al relanzar                                 | 282.392 | 239                     | 53      |
 
 El primer intento del mapa 03 se perdió: la cuenta llegó a su límite de uso de cinco horas a las
 19:21 UTC del 23 de diciembre y el límite se levantó a las 20:50 UTC. Al segundo intento lo cortó
@@ -156,7 +188,11 @@ otro límite, el de uso del modelo, a las 21:50 UTC, cuarenta minutos después d
 nueva; ese se repuso a las 12:00 UTC del 24. Esta vez no se perdió nada, porque el fichero ya estaba
 entero. La ventana de las 13:00 a las 18:00 UTC del 24 se agotó a las 14:29 UTC, con una propuesta
 entera y trece minutos de la otra. En la ventana de las 18:00 a las 23:00 UTC cupieron la propuesta
-`incremental` y los dos jueces, sin ningún corte. Quedan seis agentes.
+`incremental` y los dos jueces, sin ningún corte. La ventana siguiente empezó con el primer uso tras
+la reposición, a las 18:20 UTC, y no en la hora en punto: el arquitecto acabó a las 22:04 y al
+redactor lo cortó el límite a las 22:28, con siete secciones escritas. Se relanzó a las 04:11 UTC del
+25 con el mismo flujo, que guardaba hecho lo del arquitecto, y acabó a las 05:04. Quedan cuatro
+agentes.
 
 **Lo que de verdad gasta**, medido en la transcripción de la propuesta `jugador`: 220 llamadas al
 modelo, y en cada una se relee todo el contexto. Fueron 50 millones de tokens releídos, 0,9 millones
